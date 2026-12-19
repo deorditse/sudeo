@@ -1,0 +1,12 @@
+ .hero { color: #f3f1ea; background: #11130f; }
+.hero h1 { margin: 0; font-size: clamp(34px, 9vw, 42px); font-weight: 500; line-height: 1.05; letter-spacing: -0.055em; overflow-wrap: normal; }
+.hero h1 span { color: #b9ff66; }
+.heroText { color: #bbc0b2; font-size: 15px; line-height: 1.6; max-width: 650px; }
+.heroCaption { color: #aeb5a5; }
+.heroVisual { border: 1px solid #454c3d; border-radius: 5px; background: #191d16; min-width: 0; }
+.heroMapLine { border-top: 1px solid #414a38; min-height: 48px; font-size: 13px; }
+.heroMapLine small { color: #aeb5a5; font-size: 10px; }
+.catalogSurface { background: #e9ebe1; }
+.demoVisual { border: 1px solid #4f5944; border-radius: 5px; background: #1a2015; }
+@media (min-width: 451px) { .hero h1 { font-size: clamp(46px, 7vw, 70px); } .heroText { font-size: 17px; } }
+@media (min-width: 960px) { .hero h1 { font-size: clamp(56px, 5vw, 76px); } }

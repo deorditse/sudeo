@@ -1,0 +1,6 @@
+ .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #d6d9cd; }
+.item { border-bottom: 1px solid #d6d9cd; }
+.row { color: inherit; min-height: 44px; width: 100%; }
+.row:hover h3, .row:focus-visible h3 { text-decoration: underline; text-underline-offset: 5px; }
+.number { flex: 0 0 25px; padding-top: 5px; }
+.copy { flex: 1; min-width: 0; }

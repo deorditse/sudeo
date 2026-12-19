@@ -1,0 +1,6 @@
+.catalog { margin: 0; padding: 0; list-style: none; }
+.item { min-width: 0; border-top: 1px solid #c8cdbb; }
+.description { color: #5e6359; font-size: 15px; line-height: 1.6; }
+.link { display: flex; justify-content: space-between; gap: 12px; min-height: 48px; align-items: center; border-bottom: 1px solid #c8cdbb; font-size: 15px; }
+.link:hover, .link:focus-visible { text-decoration: underline; text-underline-offset: 5px; }
+@media (min-width: 960px) { .description { min-height: 100px; } }
