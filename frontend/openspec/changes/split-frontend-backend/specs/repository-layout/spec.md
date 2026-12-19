@@ -24,3 +24,14 @@ The repository SHALL keep the existing application under frontend/ and provide a
 - **AND** Git metadata remains at the root and both application directories belong to that single repository
 - **AND** detailed application documentation, rules, license, OpenSpec and ADRs remain available under frontend/
 - **AND** rebuilding the site preserves every source ADR
+
+### Requirement: Publish a privacy-safe final tree through verified CI
+The merged repository tree SHALL exclude profile-local context and private management URLs, while preserving required application source and local evidence.
+
+#### Scenario: Explicit PR and merge request
+- **WHEN** the owner requests publication and merge
+- **THEN** a follow-up commit removes local-only profile context from tracking without deleting its local file
+- **AND** public documentation omits private tracker links and host-specific workspace paths
+- **AND** exact original planning and evidence bytes remain recoverable outside the public tree
+- **AND** current-head CI and required repository protections pass before merge
+- **AND** frontend deployment and public read-back are checked separately from PR CI

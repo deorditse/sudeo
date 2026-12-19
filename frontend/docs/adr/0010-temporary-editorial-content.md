@@ -23,5 +23,5 @@ The presentation is reviewable now; real profiles/cases, mailbox delivery, prote
 - openspec/changes/redesign-sudeo-site/temporary-content.md
 - openspec/changes/redesign-sudeo-site/completion-sweep.md
 - openspec/changes/redesign-sudeo-site/verification.md
-- Owning task: https://gitea.sudeo.ru/sudeo/management/issues/31
+- Owning task: maintained in the private project tracker; its URL is omitted from this public copy.
 - Actual client transport/lifecycle contract: ADR0009.

@@ -1,6 +1,6 @@
 # Archive readiness — incomplete full scope
 
-Задача: https://gitea.sudeo.ru/sudeo/management/issues/31
+Учёт задачи ведётся в закрытом проектном трекере; ссылка исключена из публичной копии.
 
 **Статус задачи:** в работе
 

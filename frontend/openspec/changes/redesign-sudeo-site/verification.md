@@ -1,8 +1,8 @@
 # Verification — current executable and outstanding full-task gates
 
-Issue: https://gitea.sudeo.ru/sudeo/management/issues/31
+Tracking: maintained in the private project tracker; its URL is omitted from this public copy.
 
-Original exact r2 planning verification is retained at history/verification-r2-planning.md (SHA256f0e3e10ab0d318d1148611589139dde90d5e54e8389bb31b95eb35828895f62b, checked against approved ZIP). r2 comment1584/asset296 and visual comment1626 remain accepted. No repeat approval is needed.
+Original exact r2 planning verification is retained in private evidence and the approved attachment (SHA256f0e3e10ab0d318d1148611589139dde90d5e54e8389bb31b95eb35828895f62b, checked against approved ZIP). The public history/verification-r2-planning.md is a labelled redacted derivative, not that immutable original. r2 comment1584/asset296 and visual comment1626 remain accepted. No repeat approval is needed.
 
 
 ## Current archive-readiness audit

@@ -1,11 +1,13 @@
 # Verification — r2 DRAFT
 
+Public redacted copy: only the host-specific checkout path is omitted. Exact original planning bytes remain in private evidence and the immutable approval attachment; this derivative does not replace that approval record.
+
 ## Status
 Planning package only. Implementation NOT STARTED; package approval NOT RECEIVED; visual approval NOT RECEIVED. No production delivery or human acceptance claimed.
 
 ## Evidence
 - Issue31 native brief comment1550/asset285 retrieved under own principal sukhochev; exact SHA256 c36de99845e1143b2bb51aaef7e678e4755cf3eb702a50bcec9db2380731d206.
-- Checkout root /home/dmitrii/work/sukhochev/sudeo/develop; feature/31-sudeo-redesign created from 0950ab122ab117b75491dae2162defdfc739fee4.
+- Checkout at the project Git root; feature/31-sudeo-redesign created from 0950ab122ab117b75491dae2162defdfc739fee4.
 - Initial main/origin/main 0/0 after fetch; .hermes.md is pre-existing untracked; pull skipped due dirty baseline. No reset/stash/clean performed.
 - launch-sudeo-company-site named as active in AGENTS actually exists in archive/2026-11-12-launch-sudeo-company-site; current canonical requirements inspected, not silently reused as r2 approval.
 - Prior artifact fsck and source relocation checks are historical checkout evidence, not tests of redesign.

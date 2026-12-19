@@ -27,4 +27,4 @@ Firefox162 /cases at451px (normal/200% root text) has document.scrollWidth452 vs
 
 ## Visual follow-up at the same failing boundary
 The actual451px concept-card body is127.5px wide in the two-column tablet layout and breaks the normal heading into fragments. This is information-density/readability, not just root overflow. Keep the existing desktop two-column composition, but use one column for these dense editorial cards until the existing960px desktop breakpoint. No global grid/breakpoint change or unrelated redesign. Add owning widget RED→GREEN contract and rebind final geometry/screenshots.
-Native progress: https://gitea.sudeo.ru/sudeo/management/issues/31#issuecomment-1634; body/stage/assignees exact readback verified. Artifact asset readbacks will be a separate receipt after the immutable package is built.
+Native progress was recorded and read back in the private project tracker; its URL is omitted from this public copy. Artifact asset readbacks are recorded separately after the immutable package is built.

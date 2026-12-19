@@ -26,3 +26,11 @@
 - [ ] Preserve the index/baseline and prepare a reviewed, privacy-safe explicit publication allowlist; do not publish .hermes.md or internal management references by broad staging.
 - [ ] Commit/push the authorized frontend/layout source, verify exact remote SHA and actual CI for that SHA.
 - [ ] Verify authorized frontend CD separately; do not claim a PR-only verify job deploys main or that an empty backend has a working deployment.
+
+## 6. Explicit PR/merge continuation
+- [x] Snapshot exact current documentation/local context before privacy cleanup, preserving planning originals.
+- [x] Exclude local .hermes.md from tracking; redact only private URLs/host paths in public documentation and label the redacted planning copy.
+- [x] Run fresh tests/lint/build and strict OpenSpec/diff checks after documentation cleanup; application source and workflow behavior remain unchanged.
+- [ ] Commit only the reviewed cleanup paths without rewriting existing history; final commit and publication receipts belong in the live delivery record.
+- [ ] Create or reuse the exact feature→main PR through an authorized operator, verify current-head CI and repository protections, then merge under the explicit owner request.
+- [ ] Read back merged state/SHA, actual main workflow/deployment and public home/nested route; leave the parent redesign open without separate full-scope acceptance.

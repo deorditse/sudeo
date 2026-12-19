@@ -1,5 +1,10 @@
 # Verification
 
+## Explicit PR/merge preparation
+The externally created and pushed branch commit3b03f899adcccb4372c8bfe841cf855b49a139f4 is the new baseline. A normal follow-up documentation/privacy commit is being prepared; no published history is rewritten. Eleven exact original files (including local context and original planning) are preserved outside this public tree and checked against a hash manifest. The local .hermes.md remains available but is removed from tracking and ignored. Public documents redact private tracker URLs/host paths only; the redacted planning derivative is labelled and does not replace the exact private approval record.
+
+Fresh tests50/50, lint and full build pass after the redaction, as do strict validation of this change and git diff --check. Application source/public assets and frontend workflow behavior were not changed by this cleanup. Remote PR/CI/merge/Pages verification are still separate pending gates. Existing private metadata already published in the feature branch history is not erased by this follow-up; prefer a squash merge of the clean final tree rather than importing that intermediate commit into main history. Full redesign acceptance is not implied by the owner's bounded create-PR/merge instruction.
+
 ## Latest publication preflight — blocked before commit/push
 
 Latest update: the user explicitly supplied repo-local author `deorditse` / `deorditse.d@yandex.com`; both values were set with `git config --local` and read back. This attribution gate is resolved. assistant_deor also confirmed the existing canonical private owner approval for the bounded GitHub credential setup; a parallel ADMIN session owns secure intake preparation. This is authorization, not evidence that a token was issued or saved: interactive intake, GitHub principal/permissions and Vault read-back are not yet confirmed. No duplicate flow/prompt was started; no new user action is required until the protected step is actually ready. The original preflight below records the earlier unset/missing state, not the current author state.

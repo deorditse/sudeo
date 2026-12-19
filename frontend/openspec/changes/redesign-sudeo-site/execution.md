@@ -1,6 +1,6 @@
 # Current execution — local frontend verified in Chromium and Firefox; full task open
 
-Issue: https://gitea.sudeo.ru/sudeo/management/issues/31
+Tracking: maintained in the private project tracker; its URL is omitted from this public copy.
 **Статус задачи:** в работе
 Technical executor: sukhochev. Human assignee: dmitrii. Native state is open; this local record does not substitute for the live Issue.
 Branch feature/31-sudeo-redesign; baseline HEAD0950ab122ab117b75491dae2162defdfc739fee4; source_commit=null. No commit/push/PR/merge/deployment/archive/acceptance claimed.

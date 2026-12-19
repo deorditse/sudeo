@@ -1,10 +1,10 @@
 # SUDEO site redesign — revision 2 DRAFT
 
-Issue: https://gitea.sudeo.ru/sudeo/management/issues/31
+Tracking: maintained in the private project tracker; its URL is omitted from this public copy.
 Branch: `feature/31-sudeo-redesign`
 Source: brief 0.4, comment1550/asset285, SHA256 `c36de99845e1143b2bb51aaef7e678e4755cf3eb702a50bcec9db2380731d206`.
 Approval: NOT APPROVED. Implementation and prototype approval remain separate; no production code is changed by this proposal.
-Canonical project spec: `/home/dmitrii/work/sukhochev/sudeo/manager/docs/specs/todo/redesign-sudeo-site/spec.md`.
+Canonical approval artifacts are retained in private project documentation. This public copy omits host-specific workspace paths.
 
 ## Why
 The approved service inventory now includes custom/ready-made CRM and four marketing services. The supplied brief proposes three service groups, five client tasks, a new home copy and no founders block on the home page. Existing canonical requirements still describe four directions and a home team block, so implementing against the archived launch change would be contradictory.
