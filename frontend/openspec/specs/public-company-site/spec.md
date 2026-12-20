@@ -42,11 +42,14 @@ The site MUST distinguish real client cases from demonstrations and MUST NOT pre
 - **THEN** the item is visibly labelled as a demonstration and describes only factual outputs
 
 ### Requirement: Responsive and accessible interaction
-The public experience SHALL use a mobile-first responsive cascade: unqualified styles SHALL target viewports through 450px, tablet enhancements SHALL begin at `451px`, and desktop enhancements SHALL begin at `960px`. It SHALL work without horizontal scrolling, clipped text, mid-word headline overflow, or obstructed primary actions at 360, 390, 430, 440, 450, 451, 768, 960, 1024, and 1440 pixel viewport widths. Navigation, controls, accordions, and forms SHALL be operable with a keyboard, expose visible focus, and provide programmatic labels. Phone section rhythm and decorative gaps SHALL be intentionally tighter than tablet and desktop spacing without reducing required touch targets or form clarity.
+The public experience SHALL follow the complete responsive and accessible interaction contract reproduced below; that contract applies to every scenario in this requirement.
 
 #### Scenario: Keyboard visitor navigates the site
 - **WHEN** a visitor uses only keyboard controls
 - **THEN** every interactive element is reachable in a logical order, focus remains visible, and mobile navigation can be opened and closed without trapping focus
+
+**Shared normative contract applying to every scenario in this requirement:**
+> The public experience SHALL use a mobile-first responsive cascade: unqualified styles SHALL target viewports through 450px, tablet enhancements SHALL begin at `451px`, and desktop enhancements SHALL begin at `960px`. It SHALL work without horizontal scrolling, clipped text, mid-word headline overflow, or obstructed primary actions at 360, 390, 430, 440, 450, 451, 768, 960, 1024, and 1440 pixel viewport widths. Navigation, controls, accordions, and forms SHALL be operable with a keyboard, expose visible focus, and provide programmatic labels. Phone section rhythm and decorative gaps SHALL be intentionally tighter than tablet and desktop spacing without reducing required touch targets or form clarity.
 
 #### Scenario: Visitor uses a target viewport
 - **WHEN** the site is rendered at any required acceptance width
@@ -117,11 +120,14 @@ The public site SHALL provide consistent hover, focus-visible, active, and press
 - **THEN** all primary text, links, navigation, and page sections remain visible and usable rather than waiting for an animation trigger
 
 ### Requirement: Active home hero service composition
-The home hero SHALL present a continuously animated Sudeo orbit whose central label cycles through the brand and service identities `S`, `AI`, `WEB`, `APP`, and `GROW`, together with a seamless service marquee moving from right to left. The marquee SHALL include `AI AGENTS`, `WEB DEVELOPMENT`, `MOBILE APPS`, and `DIGITAL MARKETING`, SHALL keep moving while an individual label is hovered, and SHALL enlarge the hovered or keyboard-focused label without causing material layout shift or horizontal page overflow. All continuous decorative movement MUST stop or become a static usable alternative when reduced motion is requested.
+The home hero SHALL follow the complete orbit, service marquee and reduced-motion contract reproduced below; that contract applies to every scenario in this requirement.
 
 #### Scenario: Visitor observes the standard hero motion
 - **WHEN** the home page is viewed without a reduced-motion preference
 - **THEN** the center identity changes over time, the surrounding markers follow visibly active paths, and the service labels repeat seamlessly while travelling from right to left
+
+**Shared normative contract applying to every scenario in this requirement:**
+> The home hero SHALL present a continuously animated Sudeo orbit whose central label cycles through the brand and service identities `S`, `AI`, `WEB`, `APP`, and `GROW`, together with a seamless service marquee moving from right to left. The marquee SHALL include `AI AGENTS`, `WEB DEVELOPMENT`, `MOBILE APPS`, and `DIGITAL MARKETING`, SHALL keep moving while an individual label is hovered, and SHALL enlarge the hovered or keyboard-focused label without causing material layout shift or horizontal page overflow. All continuous decorative movement MUST stop or become a static usable alternative when reduced motion is requested.
 
 #### Scenario: Visitor emphasizes a service label
 - **WHEN** a visitor hovers or keyboard-focuses one service label in the marquee

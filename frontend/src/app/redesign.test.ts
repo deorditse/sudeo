@@ -16,6 +16,16 @@ before(async () => {
 });
 const text = (value: string) => value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
+test("verified Telegram contact is available in contacts and the shared footer", async () => {
+    const { html } = await render("/contacts");
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
+    for (const section of [main, footer]) {
+        assert.match(section, /href="https:\/\/t\.me\/sudeo_bot"/);
+        assert.match(text(section), /@sudeo_bot/);
+    }
+});
+
 test("home renders the approved proposition and ordered blocks without a team section", async () => {
     const { html } = await render("/");
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
@@ -111,11 +121,11 @@ test("all internal index and information pages render a current breadcrumb", asy
 
 test("contacts preselects only a valid service from a contextual link", async () => {
     const { html } = await render("/contacts?service=crm#contact");
-    assert.match(html, /data-contact-method="email"/);
-    assert.match(text(html), /Тема обращения: Разработка и внедрение CRM/);
+    assert.match(html, /data-contact-method="form"/);
+    assert.match(html, /<option value="crm" selected="">/);
     const invalid = await render("/contacts?service=unknown#contact");
-    assert.doesNotMatch(text(invalid.html), /Тема обращения: unknown/);
-    assert.match(text(invalid.html), /Тема обращения: Консультация/);
+    assert.doesNotMatch(invalid.html, /<option value="unknown"/);
+    assert.match(invalid.html, /<option value="" selected="">Нужна консультация/);
 });
 
 test("contact-data page gives complete visitor guidance without invented legal facts", async () => {
@@ -123,6 +133,8 @@ test("contact-data page gives complete visitor guidance without invented legal f
     const main = text(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "");
     assert.match(main, /Обращения и данные/);
     assert.match(main, /info@sudeo\.ru/);
+    assert.match(main, /Основной способ связи — форма/);
+    assert.match(main, /@sudeo_bot/);
     assert.match(main, /Не отправляйте пароли/);
     assert.doesNotMatch(main, /не утверждённая политика|Финальный документ|payload|endpoint|онлайн-отправка выключена|Данные не продаются/);
 });
@@ -207,16 +219,19 @@ test("an unknown public URL renders the meaningful not-found page", async () => 
     for (const href of ["/", "/services", "/contacts"]) assert.ok(main.includes(`href="${href}"`), `missing recovery ${href}`);
 });
 
-test("corporate email is available natively in each enquiry and footer without enabling server delivery", async () => {
+test("enquiry form is primary with verified alternatives and fails closed without server delivery", async () => {
     for (const route of ["/", "/contacts", "/services/crm", "/about", "/cases"]) {
         const { html } = await render(route);
         const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
         assert.match(main, /href="mailto:info@sudeo\.ru"/);
         const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
         assert.match(footer, /href="mailto:info@sudeo\.ru"/);
-        assert.match(text(main), /почтовом приложении/);
-        assert.match(main, /data-contact-method="email"/);
-        assert.doesNotMatch(main, /<button[^>]*type="submit"/);
+        assert.match(main, /data-contact-method="form"/);
+        assert.equal((main.match(/<form\b/g) ?? []).length, 1);
+        for (const label of ["Как к вам обращаться", "Один удобный контакт", "Что нужно сделать"]) assert.ok(text(main).includes(label), route + " missing " + label);
+        assert.match(main, /<button[^>]*type="submit"[^>]*disabled=""/);
+        assert.match(text(main), /Отправка через форму временно недоступна/);
+        assert.doesNotMatch(main, /data-contact-method="email"/);
         assert.doesNotMatch(text(main), /Публичный контакт.*ещё не утверждены/);
     }
 });

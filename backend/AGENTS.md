@@ -1,0 +1,3 @@
+# Backend ownership
+
+Read README.md, openspec/config.yaml and the applicable local change before editing. The backend owns its own API, data, persistence and delivery requirements, not frontend/openspec. Keep one Git root. Material work requires an approved local OpenSpec and executable changes require TDD. No runtime/stack or deployment target is selected by this scaffold. Do not invent recipients, legal/data schemes, credentials, actual delivery or production readiness. Preserve unrelated work and keep secrets out of source/logs. Deployment is separately authorized and brokered with rollback/read-back.

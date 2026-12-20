@@ -1,5 +1,14 @@
 # Verification
 
+## Current checkpoint r3 — local ownership correction verified
+The user's latest instruction supersedes the shared-frontend-store layout for other applications. This revision splits ownership, not Git or deployment topology. Exact original bot draft and two canonical files were preserved outside public Git with matching SHA256 manifests. Backend/bot runtime, credentials, data handling and human acceptance are not introduced or accepted by this correction.
+
+Publication facts superseding the historical preflight below: corrected7b55e7e was externally pushed, PR1 merged on2026-12-20T12:54:47Z, main e9112e8 Actions50627839726 verify/deploy succeeded, and DNS/HTTPS home/CRM read back successfully. Own agent GitHub write credential is still unavailable, but that is not an outstanding frontend publication gate. Prepared technical PR comment remains unpublished and must not be checked off by inference.
+
+Actual local r3 results: CLI2.4.1 independently resolves frontend, backend, external and external/tg_admin; strict validation8/8,1/1,1/1,1/1 respectively, no failures. The previous4 paragraph-length warnings are repaired without removing any original contract wording or changing requirement/scenario heading sequences. All5 bot draft documents exist only under the bot's own store. Seventeen current entrypoint links resolve; each module resolves the same original Git root and contains no nested .git.
+
+Fresh Node22.24 gates: tests50/50, dependency audit gate, lint, full build including architecture/static/delivery/negative checks and git diff --check PASS; all13 source ADRs preserved byte-for-byte through cleanup. Application source/public/scripts/package/lock/workflow remain unchanged. Root README, module instructions, local excluded context and workspace navigation reflect local ownership. No new commit, push, archive, secret intake, runtime launch or production mutation. See release-readiness.md for explicit unfinished product/runtime criteria rather than treating local spec validity as full delivery.
+
 ## Explicit PR/merge preparation
 The externally created and pushed branch commit3b03f899adcccb4372c8bfe841cf855b49a139f4 is the new baseline. A normal follow-up documentation/privacy commit is being prepared; no published history is rewritten. Eleven exact original files (including local context and original planning) are preserved outside this public tree and checked against a hash manifest. The local .hermes.md remains available but is removed from tracking and ignored. Public documents redact private tracker URLs/host paths only; the redacted planning derivative is labelled and does not replace the exact private approval record.
 

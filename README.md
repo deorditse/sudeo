@@ -1,11 +1,13 @@
 # SUDEO
 
-Один Git-репозиторий для frontend и backend. Корень репозитория — этот каталог (`develop/`); Git-история и CI общие для обеих зон.
+Один Git-репозиторий для frontend, backend и внешних приложений. Корень репозитория — этот каталог (`develop/`); Git-история общая, проверки приложений разделяются по их владельцам.
 
 ## Структура
 
 - [`frontend/`](frontend/README.md) — текущее приложение, зависимости, конфигурация, подробная документация и лицензия (`frontend/LICENSE`).
-- `backend/` — пока только `.gitkeep`, без выбранного стека и серверной реализации.
+- [`backend/`](backend/README.md) — собственный OpenSpec; стек и серверная реализация пока не выбраны.
+- [`external/`](external/README.md) — границы внешних приложений и собственный OpenSpec коллекции; каждое приложение хранит свои поведенческие требования у себя.
+- [`external/tg_admin/`](external/tg_admin/README.md) — регистрационный DRAFT клиентского Telegram-бота; реализация и запуск ещё не выполнены.
 
 Скрытые `.git/`, `.github/`, `.gitignore` и `.agents/` остаются в корне. Локальный `.hermes.md` не публикуется и исключён через `.gitignore`. Отдельных вложенных Git-репозиториев нет.
 
@@ -21,4 +23,4 @@ npm run dev
 
 ## Перед изменениями
 
-Прочитать [`frontend/AGENTS.md`](frontend/AGENTS.md), [`frontend/rules.md`](frontend/rules.md), `frontend/openspec/config.yaml`, применимый change в `frontend/openspec/changes/` и ADR в `frontend/docs/adr/`. OpenSpec-команды выполнять из `frontend/`. Перенос файлов не отменяет действующие approval, TDD, secret-handling и acceptance gates.
+Прочитать инструкции, `openspec/config.yaml`, применимый change и ADR соответствующего приложения. OpenSpec принадлежит каждому корню: `frontend/openspec/`, `backend/openspec/`, `external/openspec/` и `external/tg_admin/openspec/`; команды выполняются из соответствующего каталога с CLI2.4.1. Общего `develop/openspec/` и вложенных Git-репозиториев нет. Для frontend начать с [`frontend/AGENTS.md`](frontend/AGENTS.md) и [`frontend/rules.md`](frontend/rules.md). Перенос файлов не отменяет approval, TDD, secret-handling и acceptance gates. Текущая готовность компонентов: [release readiness](frontend/openspec/changes/split-frontend-backend/release-readiness.md).

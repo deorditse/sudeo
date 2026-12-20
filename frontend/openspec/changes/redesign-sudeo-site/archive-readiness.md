@@ -4,7 +4,13 @@
 
 **Статус задачи:** в работе
 
-## Result
+## Current publication checkpoint — 2026-12-20
+
+PR1 was merged by the external operator on2026-12-20T12:54:47Z. Main is e9112e886d817411f50f599a516d76f71c15d3fc; its tree87a979e9a90fd46c73037ddcc65732c34a70621b matches the previously checked7b55e7e tree. GitHub Actions50627839726 completed successfully on that exact main commit: both verify and deploy succeeded. Fresh DNS resolution and HTTPS GETs for home, CRM, contacts, about and cases succeeded with HTTP200.
+
+This establishes publication, not full-task acceptance. Home/CRM/contacts still contain mailto rather than an enabled HTML enquiry form. An approved real handler/recipient/data/legal/analytics scheme, verified founder/client materials and independent acceptance remain outstanding. Public PR issue comments, inline comments and submitted reviews returned empty REST lists; authenticated GraphQL/private pending reviews were not available and are not declared resolved. The new client-bot request is a separate scope, not an automatic substitute for these missing website requirements.
+
+## Historical pre-publication audit
 The user's instruction to inspect all specs, archive and then push is recorded. Archive authority is not the same as evidence that the full specification is complete. There is one active change, redesign-sudeo-site. It remains active with33/43 parent tasks checked and10unchecked. Four completed public-copy criteria were synchronized without closing broader factual/integration criteria. No archive, commit, push, merge, production deployment or Issue closure was performed.
 
 ## Complete inventory

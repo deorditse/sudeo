@@ -1,4 +1,10 @@
 schema: spec-driven
+context: |
+  This store owns the SUDEO React/TypeScript frontend and its frontend release only.
+  Backend and external applications own independent OpenSpec stores.
+  Keep frontend ADRs in docs/adr, preserved by build cleanup.
+  Specification validation and successful Pages publication do not prove full
+  product acceptance, actual lead delivery, approved facts or other app readiness.
 
 # Project context (optional)
 # This is shown to AI when creating artifacts.

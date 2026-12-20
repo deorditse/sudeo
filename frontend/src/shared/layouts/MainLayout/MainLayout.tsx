@@ -107,7 +107,7 @@ const Footer = () => {
     }, []);
     return (
         <footer className={styles.footer}>
-            <MainContent className={styles.footerIntro}><Logo /><AppText size="s" tone="muted">ИИ, разработка и маркетинг для бизнеса.</AppText><AppLink className={styles.footerEmail} to={contactStatus.emailHref}>{contactStatus.email}</AppLink><AppLink to={getEnquiryHref(location.pathname)}>Обсудить задачу ↗</AppLink></MainContent>
+            <MainContent className={styles.footerIntro}><Logo /><AppText size="s" tone="muted">ИИ, разработка и маркетинг для бизнеса.</AppText><AppLink className={styles.footerEmail} to={contactStatus.emailHref}>{contactStatus.email}</AppLink><AppLink to={contactStatus.telegramHref}>Telegram: {contactStatus.telegram} ↗</AppLink><AppLink to={getEnquiryHref(location.pathname)}>Обсудить задачу ↗</AppLink></MainContent>
             <MainContent className={styles.footerSitemap}>
                 {navigationGroups.map((group) => <div key={group.label}><AppText className={styles.footerGroupTitle} size="xs" weight="bold" uppercase>{group.label}</AppText><div className={styles.footerGroupLinks}>{group.items.map((item) => <AppLink key={item.path} to={item.path} aria-current={currentPath === item.path ? "page" : undefined}>{item.label}</AppLink>)}</div></div>)}
             </MainContent>
