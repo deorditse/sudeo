@@ -1,0 +1,121 @@
+.serviceGlyph { border: 1px solid #454c3d; border-radius: 5px; background: #191d16; min-width: 0; }
+.serviceGlyph p { color: #d7ddce; }
+
+.stepsGrid,
+.controlsGrid {
+    list-style: none;
+}
+
+.stepsGrid {
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.stepItem {
+    min-height: 160px;
+    padding: 20px;
+    background: #161814;
+}
+
+.stepItem span {
+    color: #b9ff66;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.stepItem h3 {
+    margin: 52px 0 0;
+    font-size: 19px;
+    line-height: 1.25;
+}
+
+.controlItem {
+    padding: 20px;
+    border-top: 1px solid rgba(17, 19, 15, 0.4);
+}
+
+.controlItem span {
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.controlItem p {
+    margin: 32px 0 0;
+    line-height: 1.55;
+}
+
+.relatedCaseTitle {
+    max-width: 850px;
+    margin: 0;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.relatedCaseAction {
+    justify-self: start;
+}
+
+@media (min-width: 451px) {
+    .stepItem {
+        min-height: 190px;
+        padding: 22px;
+    }
+
+    .stepItem h3 {
+        margin-top: 75px;
+        font-size: 20px;
+        line-height: 1.2;
+    }
+
+    .controlItem {
+        padding: 22px;
+    }
+
+    .controlItem p {
+        margin-top: 50px;
+    }
+
+    .relatedCaseTitle {
+        font-size: 48px;
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+    }
+}
+
+@media (min-width: 960px) {
+    .serviceGlyph {
+        display: grid;
+    }
+
+    .stepItem {
+        min-height: 250px;
+        padding: 25px;
+    }
+
+    .stepItem h3 {
+        margin-top: 120px;
+    }
+
+    .controlItem {
+        padding: 26px;
+    }
+
+    .controlItem p {
+        margin-top: 80px;
+    }
+
+    .relatedCaseTitle {
+        font-size: clamp(40px, 5vw, 66px);
+        line-height: 1.02;
+        letter-spacing: -0.055em;
+    }
+
+    .relatedCaseAction {
+        justify-self: end;
+    }
+}
+.scenarioCard { border-top: 1px solid #c6ccba; }
+.comparisonSurface { background: #e9ebe1; }
+.comparisonCard { border: 1px solid #c6ccba; border-radius: 5px; background: #f8f9f3; }
+.comparisonCard:nth-child(2) { --app-muted-color: #b7c1aa; background: #192015; color: #f3f1ea; border-color: #192015; }

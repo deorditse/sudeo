@@ -1,0 +1,9 @@
+.hero { padding: 140px 0 64px; color: #f3f1ea; background: #11130f; }
+.grid { width: 100%; }
+.content { max-width: 1000px; }
+.hero .title { max-width: 1000px; font-size: clamp(34px, 9vw, 42px); line-height: 1.05; letter-spacing: -.055em; }
+.hero .description { max-width: 650px; color: #bbc0b2; font-size: 15px; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.visual { min-width: 0; }
+@media (min-width: 451px) { .hero .title { font-size: clamp(46px, 7vw, 70px); } .hero .description { font-size: 17px; } }
+@media (min-width: 960px) { .hero { padding-top: 155px; } .hero .title { font-size: clamp(56px, 5vw, 74px); } }

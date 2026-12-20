@@ -1,0 +1,53 @@
+{
+  "purpose": "Temporary editorial visuals; no third-party photo, portrait, client or result claims",
+  "assets": [
+    {
+      "path": "/illustrations/product-system.webp",
+      "origin": "original-procedural-illustration",
+      "authoring": "SUDEO project assistant; Pillow geometric composition",
+      "depictsRealPerson": false,
+      "depictsRealClientProduct": false,
+      "width": 1200,
+      "height": 800,
+      "bytes": 25604,
+      "sha256": "093e9fafc9e5ec9dc54e1f91670e1af8979d793ac59cbb1392faaef5875a4be7",
+      "replacement": "Replace path/content entry when owner-approved media arrives."
+    },
+    {
+      "path": "/illustrations/crm-workflow.webp",
+      "origin": "original-procedural-illustration",
+      "authoring": "SUDEO project assistant; Pillow geometric composition",
+      "depictsRealPerson": false,
+      "depictsRealClientProduct": false,
+      "width": 1200,
+      "height": 800,
+      "bytes": 19172,
+      "sha256": "170ee60916dd10a81ff4d51f41b44a534d76a2e208b489dabff4c012b3cfd697",
+      "replacement": "Replace path/content entry when owner-approved media arrives."
+    },
+    {
+      "path": "/illustrations/engineering-role.webp",
+      "origin": "original-procedural-illustration",
+      "authoring": "SUDEO project assistant; Pillow geometric composition",
+      "depictsRealPerson": false,
+      "depictsRealClientProduct": false,
+      "width": 1200,
+      "height": 800,
+      "bytes": 22634,
+      "sha256": "139fe96a09c7d8a6f384c7530e9d82fc5cd1efb592428272a53b3f681ec5247c",
+      "replacement": "Replace path/content entry when owner-approved media arrives."
+    },
+    {
+      "path": "/illustrations/strategy-role.webp",
+      "origin": "original-procedural-illustration",
+      "authoring": "SUDEO project assistant; Pillow geometric composition",
+      "depictsRealPerson": false,
+      "depictsRealClientProduct": false,
+      "width": 1200,
+      "height": 800,
+      "bytes": 27886,
+      "sha256": "7701ffa93e317c68fdaa441968ab2245f49a6c2d25761abb0140d2a584abed0a",
+      "replacement": "Replace path/content entry when owner-approved media arrives."
+    }
+  ]
+}

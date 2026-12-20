@@ -1,0 +1,1 @@
+export { KnowledgeDemo } from "./KnowledgeDemo";
