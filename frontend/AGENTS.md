@@ -25,13 +25,14 @@ Keep feature files close together. A component should normally have its `.tsx` f
 - `npm install` installs the locked dependencies from `package-lock.json`.
 - `npm run dev` starts the Vite development server with hot reload.
 - `npm test` runs discovered native Node TypeScript contract tests, including actual Vite SSR rendering and hermetic preview HTTP checks.
+- `npm run check:dependencies` blocks on high/critical findings in the full locked install, including build tools, or an audit failure.
 - `npm run build` type-checks, builds client and SSR entries, pre-renders public routes into `docs/`, and runs artifact checks.
 - `npm run check:architecture` verifies FSD imports, page boundaries, lazy exports, route shells, shared structural layout/spacing ownership, and visitor navigation coverage.
 - `npm run check:site` verifies generated routes, semantics, manifest-derived route CSS, loader/Suspense exclusions, metadata, crawl controls, domain, and copied-brand exclusions.
 - `npm run preview` serves the production bundle locally for verification.
 - `npm run lint` runs ESLint across the repository.
 
-Run tests, architecture checks, lint, and build before opening a pull request. Browser evidence and owner/integration gaps are recorded separately from green local checks.
+Run dependency audit, tests, architecture checks, lint, and build before opening a pull request. Browser evidence and owner/integration gaps are recorded separately from green local checks.
 
 ## Coding Style & Naming Conventions
 

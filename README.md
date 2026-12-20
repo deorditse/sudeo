@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Проверки из `frontend/`: `npm test`, `npm run lint`, `npm run check:architecture`, `npm run build`. Результат сборки — `frontend/docs/`; исходные решения в `frontend/docs/adr/` сохраняются при пересборке.
+Проверки из `frontend/`: `npm run check:dependencies`, `npm test`, `npm run lint`, `npm run check:architecture`, `npm run build`. Результат сборки — `frontend/docs/`; исходные решения в `frontend/docs/adr/` сохраняются при пересборке. CI блокируется при high/critical findings или ошибке выполнения dependency audit; успешная установка сама по себе не означает чистый аудит.
 
 ## Перед изменениями
 

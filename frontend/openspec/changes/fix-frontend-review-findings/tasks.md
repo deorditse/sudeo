@@ -1,0 +1,18 @@
+## 1. Scope and baseline
+- [x] Record the direct user request to post review comments and start the reported bounded corrections; preserve full private canonical specification.
+- [x] Preserve source baseline5051ee6 and check current PR/head; retain exact prior review evidence.
+- [x] Prove compatible remediation in an isolated snapshot; root direct majors/pins remain unchanged, internal minimatch change is explicitly recorded.
+
+## 2. Implementation
+- [x] Apply reviewed manifest/lock delta and add blocking dependency audit gate.
+- [x] Update scoped ADR/docs without publishing private evidence or changing historical acceptance.
+
+## 3. Verification
+- [x] Run fresh npm ci, full/production audit, npm ls, existing tests, lint and full build under Node22.
+- [x] Verify negative baseline gate, unchanged budgets/routes, privacy and rebuilt-runtime browser smoke; report broader QA and browser-adapter title limitations separately.
+- [ ] Obtain read-only technical review of the exact final diff and commit only reviewed scoped paths when authorized.
+
+## 4. External delivery
+- [ ] Publish the prepared technical review to the existing PR and read it back under the permitted identity; do not fake a comment URL.
+- [ ] Push exact corrected head normally and verify current-head CI when provider access works.
+- [ ] Deliver for human review; no automatic main merge/deploy, archive or parent closure.

@@ -30,6 +30,7 @@ Vite выводит адрес локального сервера. Публич
 Команды выполняются из `frontend/`:
 
 ```bash
+npm run check:dependencies
 npm test
 npm run lint
 npm run check:architecture
@@ -129,7 +130,7 @@ VITE_LEAD_ENDPOINT=https://example.invalid/leads VITE_LEAD_ENABLED=true VITE_PRI
 
 Workflow: `../.github/workflows/deploy.yml` (относительно Git root — `.github/workflows/deploy.yml`).
 
-Для pull request и push workflow запускает `npm ci`, тесты, lint и полную сборку из `frontend/`. Node cache использует `frontend/package-lock.json`. Успешный push в `main` явно конфигурирует Pages, загружает каталог `frontend/docs/` и запускает deployment через environment `github-pages`. Последовательность согласована с рабочим репозиторием `deorditse/tec_drive`, при этом Sudeo сохраняет дополнительные architecture и static-artifact проверки.
+Для pull request и push в `main` workflow запускает `npm ci`, блокирующий `npm run check:dependencies`, тесты, lint и полную сборку из `frontend/`. Audit проверяет полный install, включая build tools, и завершает job ошибкой при high/critical findings либо сбое самой проверки. Node cache использует `frontend/package-lock.json`. Успешный push в `main` явно конфигурирует Pages, загружает каталог `frontend/docs/` и запускает deployment через environment `github-pages`. Проверка PR сама production не раскатывает. Sudeo сохраняет дополнительные architecture и static-artifact проверки.
 
 Владелец репозитория должен отдельно:
 

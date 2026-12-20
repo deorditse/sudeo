@@ -24,7 +24,7 @@ All unqualified paths in this document are relative to `frontend/`; npm quality 
 ## Quality gates
 
 1. Use the locked dependency graph with `npm ci` in CI.
-2. Run `npm run check:architecture`, `npm run lint`, and `npm run build` before declaring implementation complete.
+2. Run `npm run check:dependencies`, `npm run check:architecture`, `npm run lint`, and `npm run build` before declaring implementation complete. Dependency-audit failures must not be suppressed.
 3. Verify generated routes, canonical metadata, sitemap, robots, and `CNAME` with `npm run check:site`.
 4. Report external blockers—DNS, GitHub settings, CMS, CRM, analytics, legal copy—separately from repository build success.
 5. Do not claim a deployment is live until DNS, HTTPS, the home page, and a nested route are read back successfully.
