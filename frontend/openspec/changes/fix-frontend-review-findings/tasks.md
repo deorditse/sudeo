@@ -10,7 +10,7 @@
 ## 3. Verification
 - [x] Run fresh npm ci, full/production audit, npm ls, existing tests, lint and full build under Node22.
 - [x] Verify negative baseline gate, unchanged budgets/routes, privacy and rebuilt-runtime browser smoke; report broader QA and browser-adapter title limitations separately.
-- [ ] Obtain read-only technical review of the exact final diff and commit only reviewed scoped paths when authorized.
+- [x] Obtain read-only technical review of the exact final diff and commit only reviewed scoped paths when authorized: independently bound tree ff85ee5ffcef8006b318e5c1f212f34f5658e3ac was committed unchanged as4b48ea40765d938c49f2793abf78279b9c0da11d.
 
 ## 4. External delivery
 - [ ] Publish the prepared technical review to the existing PR and read it back under the permitted identity; do not fake a comment URL.

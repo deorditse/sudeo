@@ -1,5 +1,8 @@
 # Verification — bounded review-fix package
 
+## Committed local candidate
+Implementation commit4b48ea40765d938c49f2793abf78279b9c0da11d has the exact independently reviewed tree ff85ee5ffcef8006b318e5c1f212f34f5658e3ac. The limited static counter-review read all13source/normative diff files, verified64staged paths and276ordinary semver constraints, and returned passed=true with no new blocking findings. It did not rerun runtime tests and is not human acceptance. Parent checks proved the staged/committed diff and tree unchanged after review; no hook rewrites or unrelated work were included. This delivery-note reconciliation changes only execution metadata, not the tested runtime, manifest, lock, workflow or normative delta.
+
 ## Authority and scope
 The latest user instruction explicitly requested PR comments after review and starting these fixes. This maintenance delta addresses the reported privacy/dependency issues during existing approved execution; it does not expand topology, direct dependency majors, permissions or production cutover. Human acceptance and any privileged external action remain separate.
 
