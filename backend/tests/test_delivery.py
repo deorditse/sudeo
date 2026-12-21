@@ -2,15 +2,13 @@ import importlib
 
 import pytest
 
-from sudeo_backend.modules.enquiries.application.submit import SubmitEnquiry
-from sudeo_backend.modules.enquiries.infrastructure.sqlite import SqliteStore
+from app.use_cases.enquiries.submit import SubmitEnquiry
+from infrastructure.persistence.enquiries import SqliteStore
 
 
 def delivery_type():
     try:
-        return importlib.import_module(
-            "sudeo_backend.modules.enquiries.application.deliver"
-        ).DeliverNext
+        return importlib.import_module("app.use_cases.enquiries.deliver").DeliverNext
     except ModuleNotFoundError:
         pytest.fail("Outbox delivery use-case is not implemented")
 

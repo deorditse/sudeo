@@ -8,13 +8,13 @@ def test_backend_image_is_non_root_locked_and_has_persistent_health_contract():
     dockerfile = ROOT / "Dockerfile"
     assert dockerfile.exists(), "Backend Dockerfile has not been implemented"
     text = dockerfile.read_text()
-    assert re.search(r"FROM python:3\.14-slim@sha256:[a-f0-9]{64} AS build", text)
+    assert re.search(r"FROM python:3\.13-slim@sha256:[a-f0-9]{64} AS build", text)
     assert "uv sync --frozen --no-dev --no-editable" in text
     assert "USER 10001:10001" in text
     assert "HEALTHCHECK" in text and "/health/ready" in text
     assert "SUDEO_DATABASE_PATH=/var/lib/sudeo/enquiries.sqlite3" in text
     assert 'VOLUME ["/var/lib/sudeo"]' in text
-    assert "sudeo_backend.main:create_app" in text
+    assert "app.api.api:create_app" in text
     assert "org.opencontainers.image.revision" in text
     assert "SUDEO_SMTP_PASSWORD" not in text
     assert "COPY . " not in text

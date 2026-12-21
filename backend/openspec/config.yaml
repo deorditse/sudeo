@@ -1,7 +1,8 @@
 schema: spec-driven
 context: |
   This store owns SUDEO backend requirements only. One Git root is retained.
-  Backend has no selected runtime or implemented server yet.
+  Python 3.13/FastAPI backend follows app/domain/infrastructure/common ownership.
+  Preserve durable enquiry/outbox contracts and test dependency direction with negative fixtures.
   Frontend and external apps own separate stores. Never infer deployment readiness
   from passing spec validation; require approved API/data/recipient/target contracts.
 

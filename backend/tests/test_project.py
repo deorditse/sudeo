@@ -7,14 +7,14 @@ from fastapi.testclient import TestClient
 
 def project():
     try:
-        return importlib.import_module("sudeo_backend.main")
+        return importlib.import_module("app.api.api")
     except ModuleNotFoundError:
         pytest.fail("General modular FastAPI project is not implemented")
 
 
 def test_new_router_can_be_connected_without_changing_enquiry_business_logic(tmp_path):
     module = project()
-    from sudeo_backend.modules.enquiries.infrastructure.sqlite import SqliteStore
+    from infrastructure.persistence.enquiries import SqliteStore
 
     router = APIRouter(prefix="/api/v1/example", tags=["example"])
 
@@ -44,7 +44,7 @@ def test_new_router_can_be_connected_without_changing_enquiry_business_logic(tmp
 
 def test_production_docs_are_not_exposed_implicitly(tmp_path):
     module = project()
-    from sudeo_backend.modules.enquiries.infrastructure.sqlite import SqliteStore
+    from infrastructure.persistence.enquiries import SqliteStore
 
     with TestClient(module.create_app(store=SqliteStore(tmp_path / "data.sqlite3"))) as client:
         assert client.get("/docs").status_code == 404

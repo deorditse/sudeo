@@ -1,0 +1,3 @@
+# Production never enables plaintext SMTP or implicit dotenv loading.
+SUDEO_ENV = "production"
+SUDEO_ALLOW_INSECURE_LOOPBACK = "false"

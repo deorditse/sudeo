@@ -6,8 +6,8 @@ import pytest
 def components():
     try:
         return (
-            importlib.import_module("sudeo_backend.modules.enquiries.application.submit"),
-            importlib.import_module("sudeo_backend.modules.enquiries.infrastructure.sqlite"),
+            importlib.import_module("app.use_cases.enquiries.submit"),
+            importlib.import_module("infrastructure.persistence.enquiries"),
         )
     except ModuleNotFoundError:
         pytest.fail("Durable enquiry submission is not implemented")

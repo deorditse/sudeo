@@ -20,8 +20,8 @@ backend/
       run.py                   # guarded CLI launch, no network on import
       version.py               # project-distribution metadata, one version source
     domain/
-      enquiries/{entities,errors}.py
-      services/{enquiry_store,outbox,mailer}.py
+      enquiries/entities.py
+      services/enquiries.py
     infrastructure/
       persistence/enquiries.py
       mail/smtp.py
@@ -53,8 +53,8 @@ Only add meaningful modules. No empty auth, policies/prompts, enums/utils, conve
 | modules/enquiries/api/schemas.py | app/api/schemas/enquiries.py |
 | modules/enquiries/api/dependencies.py | app/api/dependencies/enquiries.py |
 | modules/enquiries/application/submit.py, deliver.py | app/use_cases/enquiries/submit.py, deliver.py |
-| modules/enquiries/domain/enquiry.py | domain/enquiries/entities.py plus explicit domain errors |
-| modules/enquiries/application/ports.py | domain/services/enquiry_store.py, outbox.py, mailer.py and domain errors/value records |
+| modules/enquiries/domain/enquiry.py | domain/enquiries/entities.py with its domain validation error |
+| modules/enquiries/application/ports.py | domain/services/enquiries.py: Protocol ports plus neutral errors/value records |
 | modules/enquiries/infrastructure/sqlite.py | infrastructure/persistence/enquiries.py |
 | modules/enquiries/infrastructure/smtp.py | infrastructure/mail/smtp.py |
 | core/config.py, modules/enquiries/config.py | common/config/settings models/loader; SMTP adapter construction in app/config/api_config.py |

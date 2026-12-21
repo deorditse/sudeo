@@ -6,8 +6,7 @@
 
 - [`frontend/`](frontend/README.md) — текущее приложение, зависимости, конфигурация, подробная документация и лицензия (`frontend/LICENSE`).
 - [`backend/`](backend/README.md) — расширяемый FastAPI-проект с DDD-модулями, typed API и TDD; первая фича — приём заявок и SMTP outbox. Production-подключение почты и размещение выполняются отдельно.
-- [`external/`](external/README.md) — границы внешних приложений и собственный OpenSpec коллекции; каждое приложение хранит свои поведенческие требования у себя.
-- [`external/tg_admin/`](external/tg_admin/README.md) — регистрационный DRAFT клиентского Telegram-бота; реализация и запуск ещё не выполнены.
+- `backend/external/tg_bot/` — выбранное пользователем место отдельного aiogram-приложения. Его runtime ещё не реализован; это не запущенный бот и не часть FastAPI-процесса.
 
 Скрытые `.git/`, `.github/`, `.gitignore` и `.agents/` остаются в корне. Локальный `.hermes.md` не публикуется и исключён через `.gitignore`. Отдельных вложенных Git-репозиториев нет.
 
@@ -23,4 +22,4 @@ npm run dev
 
 ## Перед изменениями
 
-Прочитать инструкции, `openspec/config.yaml`, применимый change и ADR соответствующего приложения. OpenSpec принадлежит каждому корню: `frontend/openspec/`, `backend/openspec/`, `external/openspec/` и `external/tg_admin/openspec/`; команды выполняются из соответствующего каталога с CLI2.4.1. Общего `develop/openspec/` и вложенных Git-репозиториев нет. Для frontend начать с [`frontend/AGENTS.md`](frontend/AGENTS.md) и [`frontend/rules.md`](frontend/rules.md). Перенос файлов не отменяет approval, TDD, secret-handling и acceptance gates. Текущая готовность компонентов: [release readiness](frontend/openspec/changes/split-frontend-backend/release-readiness.md).
+Прочитать инструкции, `openspec/config.yaml`, применимый change и ADR соответствующего приложения. OpenSpec принадлежит owning-приложению: `frontend/openspec/`, `backend/openspec/`; отдельный бот должен владеть своим store у `backend/external/tg_bot/`, а не требованиями frontend. Старый корневой `external/tg_admin/` удалён отдельным пользовательским commit и не является текущим путём. Команды выполняются из соответствующего каталога с CLI2.4.1. Общего `develop/openspec/` и вложенных Git-репозиториев нет. Для frontend начать с [`frontend/AGENTS.md`](frontend/AGENTS.md) и [`frontend/rules.md`](frontend/rules.md). Перенос файлов не отменяет approval, TDD, secret-handling и acceptance gates. Текущая готовность компонентов: [release readiness](frontend/openspec/changes/split-frontend-backend/release-readiness.md).

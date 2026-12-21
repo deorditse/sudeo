@@ -5,7 +5,7 @@ import pytest
 
 def domain():
     try:
-        return importlib.import_module("sudeo_backend.modules.enquiries.domain.enquiry")
+        return importlib.import_module("domain.enquiries.entities")
     except ModuleNotFoundError:
         pytest.fail("Enquiry domain is not implemented")
 

@@ -4,21 +4,19 @@ from email.parser import BytesParser
 
 import pytest
 
-from sudeo_backend.modules.enquiries.application.submit import SubmitEnquiry
-from sudeo_backend.modules.enquiries.infrastructure.sqlite import SqliteStore
+from app.use_cases.enquiries.submit import SubmitEnquiry
+from infrastructure.persistence.enquiries import SqliteStore
 
 
 def mailer_type():
     try:
-        return importlib.import_module(
-            "sudeo_backend.modules.enquiries.infrastructure.smtp"
-        ).SmtpMailer
+        return importlib.import_module("infrastructure.mail.smtp").SmtpMailer
     except ModuleNotFoundError:
         pytest.fail("SMTP adapter is not implemented")
 
 
 def test_durable_enquiry_reaches_real_local_smtp_with_fixed_recipient(tmp_path, payload, smtp_sink):
-    from sudeo_backend.modules.enquiries.application.deliver import DeliverNext
+    from app.use_cases.enquiries.deliver import DeliverNext
 
     port, messages = smtp_sink
     store = SqliteStore(tmp_path / "data.sqlite3")
@@ -68,9 +66,9 @@ def test_production_transports_use_verified_tls_and_phone_is_not_a_reply_header(
 ):
     import ssl
 
-    from sudeo_backend.modules.enquiries.domain.enquiry import Enquiry
+    from domain.enquiries.entities import Enquiry
 
-    module = importlib.import_module("sudeo_backend.modules.enquiries.infrastructure.smtp")
+    module = importlib.import_module("infrastructure.mail.smtp")
     observed = {}
 
     def verified(context):

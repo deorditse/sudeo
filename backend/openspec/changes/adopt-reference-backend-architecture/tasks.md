@@ -2,16 +2,17 @@
 - [x] Read the supplied reference and trace current module definitions/imports.
 - [x] Reconcile interrupted container preparation and external commit without repeating mutations.
 - [x] Define the exact ownership mapping, compatibility and intentional deviations.
-- [ ] Obtain one consolidated decision for this structural/settings package; do not infer file approval.
-- [ ] Observe RED architecture/import/entrypoint tests against the current layout.
-- [ ] Migrate one enquiry API/use-case/domain/adapter vertical slice and prove GREEN.
-- [ ] Observe RED typed-settings/env-precedence/no-import-I/O tests, then implement configuration.
-- [ ] Update error metadata without breaking safe error codes or public-form behavior.
-- [ ] Align primary Python3.13, lock, wheel resources, version, Makefile and documentation.
-- [ ] Retarget existing container/CI/smoke to the new factory and package layout.
-- [ ] Run full backend/frontend regressions and clean wheel/sdist consumer verification.
-- [ ] Exercise browser→API→persistent outbox→controlled local SMTP and replacement smoke.
-- [ ] Obtain independent exact-source technical review and verify worktree after broker execution.
+- [x] Record the direct instruction to execute the already-presented concrete package within existing local project scope; no human acceptance, file approval or host authority is inferred.
+- [x] Observe RED architecture/import/entrypoint tests against the current layout.
+- [x] Migrate one enquiry API/use-case/domain/adapter vertical slice and prove GREEN.
+- [x] Observe RED typed-settings/env-precedence/no-import-I/O tests, then implement configuration.
+- [x] Update error metadata without breaking safe error codes or public-form behavior.
+- [x] Align primary Python3.13, lock, wheel resources, version, Makefile and documentation.
+- [x] Retarget existing container/CI/smoke to the new factory and package layout.
+- [x] Run full backend/frontend regressions and clean wheel/sdist consumer verification.
+- [x] Exercise browser→clean installed wheel API→persistent outbox→controlled local SMTP, with correlated receipt and duplicate-submit protection.
+- [ ] Execute actual disposable container replacement smoke through the authorised operator route.
+- [x] Obtain independent exact-source technical review and verify worktree after broker execution.
 - [ ] Commit/push the scoped final source, create the native PR and verify exact-head CI.
 - [ ] Resolve production target/runtime/SMTP inputs; merge/activate only through their separate gates.
 - [ ] Human acceptance; archive only the actually accepted and verified scope.

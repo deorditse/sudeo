@@ -1,90 +1,98 @@
 # SUDEO backend
 
-Общий расширяемый **FastAPI-проект**, а не отдельный SMTP-скрипт. Первый работающий bounded context — `enquiries`: приём обращений, транзакционная outbox и SMTP-доставка. Python 3.13–3.14; зависимости зафиксированы в `pyproject.toml` и `uv.lock`. Один Git root остаётся выше `backend/`.
+Расширяемый Python **3.13 / FastAPI** backend по принятому архитектурному ориентиру: `app`, `domain`, `infrastructure`, `common`. Первая фича — приём обращений, транзакционная SQLite outbox и SMTP-доставка. Один Git root — выше `backend/`.
 
-## Структура
+## Ответственность слоёв
 
 ```text
-src/sudeo_backend/
-  main.py                       # application factory и composition root
-  core/{config,lifespan}.py      # общие настройки и lifecycle фоновых задач
-  api/
-    router.py                   # явный реестр роутеров
-    health.py                   # liveness/readiness
-    middleware.py               # ограничение и проверка входящего JSON
-    errors.py                   # безопасный формат ошибок
-  modules/enquiries/
-    config.py                   # настройки первой фичи
-    api/                        # роутер, Pydantic-схемы, Depends
-    domain/                     # чистые бизнес-правила и immutable values
-    application/                # use cases и Protocol-порты
-    infrastructure/             # SQLite и SMTP-адаптеры
-tests/                          # unit, integration, архитектурные проверки
+src/
+  app/
+    api/api.py                  # create_app: composition factory
+    api/routers/                # versioned enquiries + health
+    api/schemas/                # Pydantic request/receipt/error DTO
+    api/dependencies/           # получение use cases через Depends
+    api/errors.py               # безопасный envelope и request metadata
+    api/middleware.py           # bounded JSON/origin boundary
+    use_cases/enquiries/        # SubmitEnquiry / DeliverNext
+    config/api_config.py        # сборка SMTP-адаптера из данных настроек
+    run.py                      # guarded CLI, безопасный --help
+    version.py                  # версия из metadata pyproject distribution
+  domain/
+    enquiries/entities.py       # immutable enquiry, валидация, ошибки
+    services/enquiries.py       # Protocol-порты и нейтральные records/errors
+  infrastructure/
+    persistence/enquiries.py    # SQLite/idempotency/outbox/leases
+    mail/smtp.py                # fixed-recipient verified-TLS SMTP
+  common/
+    config/settings/            # typed Pydantic models + loader
+    config/settings*.toml       # только публичные defaults/mode settings
+    lifecycle.py                # фоновые задачи и корректная остановка
 ```
 
-Зависимости направлены внутрь. `domain`/`application` не импортируют FastAPI, Pydantic, SQLite, SMTP или HTTP; DTO не являются доменными сущностями. Импорт `main.py` не открывает БД или SMTP. HTTP-обработчик сохраняет заявку; письмо отправляет отдельный worker.
+Domain и use cases не импортируют FastAPI, Pydantic settings, SQLite, SMTP, файлы или сеть. Адаптеры зависят от domain Protocol, а не от HTTP DTO. Настройки содержат данные, не экземпляр SMTP-клиента. Импорт runtime и `python -m app.run --help` не открывает БД или SMTP.
+
+Точная раскладка адаптирована к заявкам, а не копирует фармацевтические сценарии Generator. LLM, Pandoc, Gateway/auth-service, DEV admin и trusted user headers не добавлены. Бот в `external/tg_bot/` — отдельное приложение; прямых Python-импортов между ним и backend быть не должно.
 
 ## Установка и проверки
 
 Все команды — из `backend/`:
 
 ```bash
-uv sync --frozen
-uv run --no-sync pytest
-uv run --no-sync ruff check .
-uv run --no-sync ruff format --check .
+make sync
+make check
+make build
 ```
 
-Новую функциональность начинать с наблюдаемого RED → GREEN → REFACTOR. Архитектурный тест содержит отрицательные fixtures, чтобы проверка импортов не была формальной. Backend владеет собственным `openspec/`; frontend requirements не подменяют серверный контракт.
+`make sync` выполняет `uv sync --frozen --python 3.13`. `make test` действительно запускает `pytest`, а не только compileall/Ruff. Прямой эквивалент: `uv run --no-sync pytest`, `uv run --no-sync ruff check .`, `uv run --no-sync ruff format --check .`. Зависимости и build backend зафиксированы в `pyproject.toml`/`uv.lock`.
+
+Каждое новое исполняемое поведение начинается с наблюдаемого RED → GREEN. Архитектурный guard проверяет все слои и намеренно сломанные fixtures, а не только наличие каталогов. Backend владеет собственным `openspec/`; source-проверка не равна production acceptance.
+
+## Конфигурация
+
+Порядок: публичный `settings.toml` → `settings.dev.toml` или `settings.prod.toml` → явно выбранный development dotenv → переменные процесса → типизированная валидация. Dynaconf не подбирает секретный `.env` автоматически. `SUDEO_DEV_DOTENV_PATH` разрешён только при `SUDEO_ENV=development`; файл разбирается без изменения окружения и без интерполяции. В production dotenv запрещён. Переменные процесса всегда имеют приоритет.
+
+[`.env.example`](.env.example) — только публичный шаблон. Реальные credentials передавать через согласованный защищённый runtime/Vault; не хранить в checkout, TOML, build args или логах. Обязательно задать абсолютный `SUDEO_DATABASE_PATH` в приватном постоянном каталоге **вне checkout**, разрешённые origins и SMTP host/sender. Ошибки настроек и repr не раскрывают секретные значения.
 
 ## Запуск
 
-[`.env.example`](.env.example) содержит только публичный шаблон. Обязательно задать абсолютный `SUDEO_DATABASE_PATH` в приватном постоянном каталоге **вне checkout**, разрешённые origins и SMTP-настройки. Credentials передавать через согласованный защищённый runtime/Vault, не хранить в проекте и не печатать. Некорректная обязательная конфигурация останавливает запуск без вывода секретов.
-
 ```bash
-uv run --no-sync uvicorn sudeo_backend.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
+uv run --no-sync python -m app.run
+# Эквивалент ASGI factory:
+uv run --no-sync uvicorn app.api.api:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers
 ```
 
-В `SUDEO_ENV=development` доступны Swagger `/docs` и `/openapi.json`; в production они отключены. Для разработки можно добавить `--reload`. Запуск dev-процесса не является production deployment.
+По умолчанию production mode требует полной конфигурации. В явно выбранном development доступны `/docs` и `/openapi.json`; в production они отключены. Dev-процесс не является production deployment. Доверенные proxy headers по умолчанию выключены; будущий ingress требует явного trusted-proxy контракта, а не доверия любому `X-Forwarded-For`.
 
-Для локальной проверки без почтовой учётки development-группа содержит безопасный SMTP sink. Он отбрасывает сообщения, **не отправляет их в настоящий ящик и не печатает содержимое**:
+Frontend dev-server проксирует `/api/enquiries` на `http://127.0.0.1:8000`; `SUDEO_DEV_API_TARGET` допускает только loopback HTTP. Нужны оба процесса. Для production frontend отдельно задаются согласованные HTTPS endpoint и enable/privacy gates.
+
+Локальный SMTP sink без почтовой учётки:
 
 ```bash
 uv run --no-sync python -m aiosmtpd -n -l 127.0.0.1:1025 -c aiosmtpd.handlers.Sink
 ```
 
-Только для такого теста: development, host `127.0.0.1`, port `1025`, mode `plain`, `SUDEO_ALLOW_INSECURE_LOOPBACK=true` и тестовый sender. Остальные обязательные настройки всё равно нужны. Production допускает проверяемый STARTTLS/SMTPS; `plain` для внешних адресов запрещён.
+Sink отбрасывает сообщения, не отправляет их в настоящий ящик и не печатает содержимое. Только для такого теста разрешены development + loopback host + `plain` + `SUDEO_ALLOW_INSECURE_LOOPBACK=true` и тестовый sender. Production допускает проверяемый STARTTLS/SMTPS.
 
-Frontend dev-server проксирует `/api/enquiries` на `http://127.0.0.1:8000`; переопределение `SUDEO_DEV_API_TARGET` разрешает только loopback. Нужны оба dev-процесса — frontend и API. Для production frontend отдельно задаются согласованные HTTPS endpoint и enable/privacy gates.
+## API и данные
 
-## API и доставка
+- `POST /api/v1/enquiries` — основной endpoint; `POST /api/enquiries` — совместимый alias без дублирования Swagger.
+- `GET /health/live` — процесс жив; `/health/ready` — хранилище доступно, **не доказательство доставки в ящик**.
+- `Idempotency-Key` обязателен. `201 {status: accepted, durable: true, id}` появляется только после атомарной записи enquiry + outbox. Повтор key/payload возвращает тот же id; конфликт —409.
+- Ошибки:400/422 validation,415 content type,413 body size,429 rate limit,503 storage/capacity. Реальные error DTO документированы в OpenAPI. Envelope содержит `success=false`, `error.code/message/details`, очищенные `request` metadata, `service` и `status`; значения формы/исключений не отражаются.
+- Request-ID ограничен допустимыми символами/размером, иначе создаётся UUID. Это корреляция, не авторизация. CORS также не является авторизацией.
+- Получатель фиксирован сервером: `info@sudeo.ru`. Worker использует lease, bounded retry/backoff и до пяти попыток, затем `dead` для операторского разбора. Семантика SMTP — at-least-once при сбое между ответом SMTP и фиксацией результата, не exactly-once. Message-ID стабилен для одной заявки.
+- Миграция каталогов не изменяет SQLite schema, request hashes или сохранённые заявки. Защищённые права БД/sidecars и durable storage остаются обязательны.
 
-- `POST /api/v1/enquiries` — основной документированный endpoint.
-- `POST /api/enquiries` — совместимый alias существующей формы, не дубль в Swagger.
-- `GET /health/live` — процесс жив.
-- `GET /health/ready` — хранилище доступно; **не доказательство SMTP/inbox delivery**.
+## Добавление фичи
 
-`Idempotency-Key` обязателен. `201 {status: accepted, durable: true, id}` появляется только после атомарной записи enquiry + outbox. Это сохранение обращения, не подтверждение получения письма человеком. Повтор того же key/payload возвращает тот же id; конфликт —409. Неверный ввод —400/422, content type —415, большой body —413, ограничение частоты —429, заполненная очередь/недоступная БД —503. Ошибки не отражают контактные значения. CORS не заменяет авторизацию.
+1. Создать backend OpenSpec change и наблюдаемый RED тест.
+2. Добавить domain сущности/Protocol, orchestration в `app/use_cases/<feature>`, I/O адаптер в `infrastructure`, HTTP DTO/роутер/Depends в `app/api`.
+3. Собрать конкретные зависимости в composition root; подключить роутер явно. Фабрика поддерживает `additional_routers`, что проверено реальным TestClient без изменения бизнес-логики заявок.
+4. Определить отдельную авторизацию, limits, persistence и lifecycle. Публичный endpoint формы не является permission-моделью для новых непубличных функций.
+5. Проверить domain/use-case guards, существующие сценарии и wheel outside-checkout. Не вводить универсальные BaseRepository, динамический discovery или shared Python imports между приложениями без требования.
 
-Серверный получатель фиксирован: `info@sudeo.ru`. Worker использует lease, ограниченный backoff и до пяти попыток, затем `dead` для операторского разбора. Семантика SMTP — at-least-once при сбое между ответом SMTP и фиксацией результата, не exactly-once. Message-ID стабилен для одной заявки. БД создаётся с защищёнными правами; runtime и credentials не включаются в Git.
+## Контейнер и предел готовности
 
-## Как добавить новую фичу
+[`Dockerfile`](Dockerfile) использует digest-pinned Python3.13, frozen runtime-only dependencies и UID/GID10001. Данные — отдельный volume `/var/lib/sudeo`. CI stage `verify-backend-image` собирает образ, выполняет реальный disposable readiness/persistence smoke и сохраняет exact-revision archive+SHA256. Frontend Pages release зависит и от image check. Наличие YAML не означает, что удалённый CI уже выполнялся.
 
-1. Создать backend OpenSpec change и сначала тест требуемого поведения.
-2. Добавить `modules/<feature>/`: бизнес-правила в `domain`, use cases/порты в `application`, I/O в `infrastructure`, HTTP DTO/роутер/Depends в `api`.
-3. Настройки хранить у фичи; зависимости собрать в `main.py`. Не добавлять её логику в `enquiries` или SMTP-адаптер.
-4. Подключить `APIRouter` в `api/router.py` под `/api/v1/<feature>`. Для внешней/тестовой сборки фабрика принимает `additional_routers`; тест доказывает подключение независимого роутера без изменения заявок.
-5. Явно определить авторизацию, CORS, лимиты входа, persistence и lifecycle. Публичный endpoint формы **не является** моделью разрешений для непубличных новых функций.
-6. Выполнить unit/integration/architecture checks и regression существующих модулей. Не вводить универсальные BaseRepository или динамический discovery плагинов без потребности.
-
-## Граница готовности
-
-Код и локальная цепочка HTTP → БД → реальный loopback SMTP проверяются без боевых секретов. Production-провайдер/sender, защищённое подключение, runtime, backup/restore, retention/deletion policy и реальная приёмка почты требуют отдельного операторского preflight. Sink receipt и зелёные тесты не означают выполненный production rollout.
-
-## Контейнер и image CI
-
-[`Dockerfile`](Dockerfile) собирает runtime из зафиксированного digest Python 3.14 и frozen `uv.lock`, без dev-зависимостей. Приложение работает как UID/GID `10001`, данные — в отдельном volume `/var/lib/sudeo`. SMTP credentials не включаются в образ. Production HTTP публиковать только через согласованный TLS ingress, доверенные proxy headers по умолчанию отключены.
-
-CI stage `verify-backend-image` после backend tests собирает образ, запускает реальный smoke с read-only rootfs и проверяет сохранение заявки/идемпотентности после удаления и повторного создания контейнера на том же временном volume. SMTP smoke направлен только на закрытый loopback-порт внутри тестового контейнера: внешних писем он не отправляет. Проверенный образ и SHA256 архива сохраняются как CI artifact; это ещё не production CD. Frontend Pages release зависит и от image check.
-
-Операторский порядок и границы production-конфигурации: [`ci-cd/README.md`](ci-cd/README.md). Запуск Docker на общем сервере — через согласованного оператора; наличие команд в документации не даёт прав на изменение Docker daemon.
+Операторский порядок и rollback: [`ci-cd/README.md`](ci-cd/README.md). Production host/ingress, защищённые SMTP bindings, deadline/lease, dead backlog, retention/backup/restore, реальная inbox-приёмка и activation должны быть подтверждены отдельно. Локальный sink, wheel и зелёные source tests не доказывают production rollout. Docker на общем сервере — только через согласованный операторский маршрут.

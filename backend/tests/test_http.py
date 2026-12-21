@@ -6,14 +6,14 @@ from fastapi.testclient import TestClient
 
 def load_app(store, **kwargs):
     try:
-        module = importlib.import_module("sudeo_backend.main")
+        module = importlib.import_module("app.api.api")
     except ModuleNotFoundError:
         pytest.fail("Enquiry HTTP application is not implemented")
     return module.create_app(store=store, **kwargs)
 
 
 def test_http_submission_returns_durable_receipt_from_real_sqlite(tmp_path, payload):
-    from sudeo_backend.modules.enquiries.infrastructure.sqlite import SqliteStore
+    from infrastructure.persistence.enquiries import SqliteStore
 
     store = SqliteStore(tmp_path / "data.sqlite3")
     with TestClient(load_app(store)) as client:
@@ -41,7 +41,7 @@ def test_http_submission_returns_durable_receipt_from_real_sqlite(tmp_path, payl
 def test_bad_http_input_never_persists_or_leaks_values(tmp_path, payload, kind, status):
     import json
 
-    from sudeo_backend.modules.enquiries.infrastructure.sqlite import SqliteStore
+    from infrastructure.persistence.enquiries import SqliteStore
 
     store = SqliteStore(tmp_path / "data.sqlite3")
     headers = {"Idempotency-Key": "fixture-key-0001", "Content-Type": "application/json"}
@@ -66,7 +66,7 @@ def test_bad_http_input_never_persists_or_leaks_values(tmp_path, payload, kind, 
 
 
 def test_http_retry_conflict_and_rate_statuses(tmp_path, payload):
-    from sudeo_backend.modules.enquiries.infrastructure.sqlite import SqliteStore
+    from infrastructure.persistence.enquiries import SqliteStore
 
     with TestClient(
         load_app(SqliteStore(tmp_path / "data.sqlite3")), raise_server_exceptions=False
@@ -96,7 +96,7 @@ def test_http_retry_conflict_and_rate_statuses(tmp_path, payload):
 
 
 def test_unavailable_database_is_503_and_never_a_durable_receipt(tmp_path, payload):
-    from sudeo_backend.modules.enquiries.infrastructure.sqlite import SqliteStore
+    from infrastructure.persistence.enquiries import SqliteStore
 
     store = SqliteStore(tmp_path / "data.sqlite3")
     with store.connection() as db:

@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 def settings_type():
     try:
-        return importlib.import_module("sudeo_backend.core.config").Settings
+        return importlib.import_module("common.config.settings.models").Settings
     except ModuleNotFoundError:
         pytest.fail("Secret-safe runtime configuration is not implemented")
 
@@ -59,7 +59,7 @@ def test_runtime_factory_runs_http_to_persistent_queue_to_real_smtp(
     port, messages = smtp_sink
     for key, value in environment(tmp_path, port).items():
         monkeypatch.setenv(key, value)
-    module = importlib.import_module("sudeo_backend.main")
+    module = importlib.import_module("app.api.api")
     factory = getattr(module, "create_app", None)
     assert callable(factory), "Configured application factory is not implemented"
     app = factory()
