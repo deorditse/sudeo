@@ -5,7 +5,7 @@
 ## Структура
 
 - [`frontend/`](frontend/README.md) — текущее приложение, зависимости, конфигурация, подробная документация и лицензия (`frontend/LICENSE`).
-- [`backend/`](backend/README.md) — собственный OpenSpec; стек и серверная реализация пока не выбраны.
+- [`backend/`](backend/README.md) — расширяемый FastAPI-проект с DDD-модулями, typed API и TDD; первая фича — приём заявок и SMTP outbox. Production-подключение почты и размещение выполняются отдельно.
 - [`external/`](external/README.md) — границы внешних приложений и собственный OpenSpec коллекции; каждое приложение хранит свои поведенческие требования у себя.
 - [`external/tg_admin/`](external/tg_admin/README.md) — регистрационный DRAFT клиентского Telegram-бота; реализация и запуск ещё не выполнены.
 

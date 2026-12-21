@@ -5,7 +5,7 @@ import { services } from "@shared/content/siteContent";
 import { contactStatus } from "@shared/content/contactStatus";
 import { DynamicModuleLoader, type DynamicReducersList } from "@shared/lib/components";
 import { emitSafeEvent } from "@shared/lib/analytics";
-import { deliverEnquiry, type LeadPayload } from "@shared/lib/leads";
+import { deliverEnquiry, getLeadConfiguration, type LeadPayload } from "@shared/lib/leads";
 import { AppButton, AppLink, AppText, Arrow } from "@shared/ui";
 import { enquiryFormActions, enquiryFormReducer, selectEnquiryForm, validateEnquiryForm, type EnquiryFormValues } from "./model";
 import styles from "./EnquiryForm.module.scss";
@@ -21,8 +21,7 @@ const EnquiryFormContent = ({ initialService = "" }: { initialService?: string }
     const mountedRef = useRef(false);
     const controllerRef = useRef<AbortController | null>(null);
     const attemptRef = useRef<{ key: string; payload: LeadPayload } | null>(null);
-    const endpoint = import.meta.env.VITE_LEAD_ENDPOINT?.trim();
-    const enabled = Boolean(endpoint && import.meta.env.VITE_LEAD_ENABLED === "true" && import.meta.env.VITE_PRIVACY_APPROVED === "true");
+    const { endpoint, enabled, localDevelopment } = getLeadConfiguration(import.meta.env);
     const queryService = new URLSearchParams(location.search).get("service") ?? "";
     const requestedService = services.some((service) => service.slug === (initialService || queryService)) ? (initialService || queryService) : "";
     const selectOptions = useMemo(() => services.map((service) => ({ value: service.slug, label: service.title })), []);
@@ -85,7 +84,7 @@ const EnquiryFormContent = ({ initialService = "" }: { initialService?: string }
         dispatch(enquiryFormActions.setStatus("pending"));
         dispatch(enquiryFormActions.setMessage("Отправляем задачу…"));
         try {
-            await deliverEnquiry(endpoint, attemptRef.current.payload, attemptRef.current.key, fetch, controllerRef.current.signal);
+            await deliverEnquiry(endpoint, attemptRef.current.payload, attemptRef.current.key, fetch, controllerRef.current.signal, { origin: window.location.origin, development: localDevelopment });
             if (!mountedRef.current) return;
             dispatch(enquiryFormActions.setStatus("success"));
             dispatch(enquiryFormActions.setMessage("Спасибо! Обращение принято. Свяжемся с вами по указанному контакту."));
@@ -106,7 +105,7 @@ const EnquiryFormContent = ({ initialService = "" }: { initialService?: string }
                 <AppText className={styles.introTitle} as="h2" size="xl" weight="medium">Расскажите, что хотите изменить</AppText>
                 <AppText className={styles.introText}>Заполните форму: опишите задачу и оставьте удобный контакт. Можно также связаться с нами по почте или в Telegram.</AppText>
                 <AppLink className={styles.email} to={contactStatus.emailHref}>Почта: {contactStatus.email} ↗</AppLink>
-                <div id={`${formId}-delivery`} className={styles.note}>{enabled ? "Опишите задачу, оставьте контакт и отправьте обращение. Подтверждение появится здесь." : contactStatus.message}</div>
+                <div id={`${formId}-delivery`} className={styles.note}>{enabled ? (localDevelopment ? "Локальный режим: отправка через API разработчика. Для проверки используйте тестовые данные." : "Опишите задачу, оставьте контакт и отправьте обращение. Подтверждение появится здесь.") : contactStatus.message}</div>
                 <AppText><AppLink className={styles.email} to={contactStatus.telegramHref}>Telegram: {contactStatus.telegram} ↗</AppLink></AppText>
             </div>
             <form ref={formRef} className={styles.form} onSubmit={submit} noValidate aria-describedby={`${formId}-delivery ${formId}-status`} aria-busy={status === "pending"}>

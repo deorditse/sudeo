@@ -50,9 +50,37 @@ jobs:
         with:
           path: frontend/docs
 
+  verify-backend:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        python: ['3.13', '3.14']
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install project tooling
+        run: python -m pip install uv==0.12.18
+      - name: Install locked backend dependencies
+        run: uv sync --frozen --python ${{ matrix.python }}
+      - name: Test backend behavior and architecture
+        run: uv run --no-sync pytest
+      - name: Lint backend
+        run: uv run --no-sync ruff check .
+      - name: Check backend formatting
+        run: uv run --no-sync ruff format --check .
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: verify
+    needs: [verify, verify-backend]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

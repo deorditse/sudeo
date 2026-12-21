@@ -67,3 +67,31 @@ test("an already cancelled owner cannot start a lead request", async () => {
     }, controller.signal));
     assert.equal(calls, 0);
 });
+
+test("local development uses the same-origin API without enabling unconfigured production", async () => {
+    const { getLeadConfiguration } = await load();
+    assert.equal(typeof getLeadConfiguration, "function", "delivery configuration is missing");
+    assert.deepEqual(getLeadConfiguration({ DEV: true }), { endpoint: "/api/enquiries", enabled: true, localDevelopment: true });
+    assert.equal(getLeadConfiguration({ DEV: false }).enabled, false);
+    assert.equal(getLeadConfiguration({ DEV: true, VITE_LEAD_ENABLED: "false" }).enabled, false);
+    assert.equal(getLeadConfiguration({ DEV: true, VITE_LEAD_ENDPOINT: "https://example.invalid/api" }).enabled, false);
+    assert.equal(getLeadConfiguration({ DEV: false, VITE_LEAD_ENDPOINT: "https://example.invalid/api", VITE_LEAD_ENABLED: "true", VITE_PRIVACY_APPROVED: "true" }).enabled, true);
+});
+
+test("HTTP exception is restricted to explicit same-origin loopback development", async () => {
+    const { deliverEnquiry } = await load();
+    const sent: string[] = [];
+    const transport = async (url: string) => {
+        sent.push(url);
+        return new Response(JSON.stringify({ status: "accepted", durable: true, id: "local-fixture" }));
+    };
+    await deliverEnquiry("/api/enquiries", payload, "fixture-key", transport, undefined, { origin: "http://localhost:5173", development: true });
+    assert.deepEqual(sent, ["http://localhost:5173/api/enquiries"]);
+    for (const [endpoint, context] of [
+        ["/api/enquiries", { origin: "http://localhost:5173", development: false }],
+        ["http://example.invalid/api", { origin: "http://localhost:5173", development: true }],
+        ["http://localhost:8000/api", { origin: "http://localhost:5173", development: true }],
+        ["/api/enquiries", { origin: "http://192.0.2.1:5173", development: true }],
+    ] as const) await assert.rejects(() => deliverEnquiry(endpoint, payload, "fixture-key", transport, undefined, context));
+    assert.equal(sent.length, 1);
+});
