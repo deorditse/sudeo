@@ -1,0 +1,9 @@
+# Verification — planning/inventory only
+
+Reference and current definitions/import consumers were read. 26 existing runtime Python files inventoried with SHA256 in project manager artifacts. Baseline HEAD3260a61a343f887ef85f75828aab568977069cd1 is an externally created review commit, not an agent publication. It committed the earlier pending external deletions and initial container planning package; these were not restored or rewritten. Remote main remained e9112e886d817411f50f599a516d76f71c15d3fc after fetch.
+
+Interrupted prior action: container source gates log exists (70 tests/Ruff/format/strict PASS), but precommit review result file is absent and no corresponding completed review receipt is confirmed. Do not retry publication or claim a container build happened. Container files/workflow/source tests remain pending working-tree changes; no completed broker image execution exists.
+
+No new-layout production code, package/settings dependency change, auth service, database migration, Docker mutation, push/PR/merge or production activation has been performed for this package. The prior70-test run verifies only the old namespace plus pending container-source contracts; it does not verify this migration. The old container source requires retargeting after accepted architecture migration.
+
+Required future evidence: observed new-layout/config RED→GREEN, preserved API/data behavior, typed settings precedence/no-secret leakage, import independence/no-I/O, real full tests rather than compileall-only, clean-wheel launch/resources/version, actual image boot/replacement, native PR/exact-head CI and separate deployment/inbox acceptance. Missing publication identity and production bindings remain separate execution blockers, not a reason to weaken the architecture or fabricate delivery.

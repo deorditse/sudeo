@@ -80,3 +80,11 @@ Frontend dev-server проксирует `/api/enquiries` на `http://127.0.0.1
 ## Граница готовности
 
 Код и локальная цепочка HTTP → БД → реальный loopback SMTP проверяются без боевых секретов. Production-провайдер/sender, защищённое подключение, runtime, backup/restore, retention/deletion policy и реальная приёмка почты требуют отдельного операторского preflight. Sink receipt и зелёные тесты не означают выполненный production rollout.
+
+## Контейнер и image CI
+
+[`Dockerfile`](Dockerfile) собирает runtime из зафиксированного digest Python 3.14 и frozen `uv.lock`, без dev-зависимостей. Приложение работает как UID/GID `10001`, данные — в отдельном volume `/var/lib/sudeo`. SMTP credentials не включаются в образ. Production HTTP публиковать только через согласованный TLS ingress, доверенные proxy headers по умолчанию отключены.
+
+CI stage `verify-backend-image` после backend tests собирает образ, запускает реальный smoke с read-only rootfs и проверяет сохранение заявки/идемпотентности после удаления и повторного создания контейнера на том же временном volume. SMTP smoke направлен только на закрытый loopback-порт внутри тестового контейнера: внешних писем он не отправляет. Проверенный образ и SHA256 архива сохраняются как CI artifact; это ещё не production CD. Frontend Pages release зависит и от image check.
+
+Операторский порядок и границы production-конфигурации: [`ci-cd/README.md`](ci-cd/README.md). Запуск Docker на общем сервере — через согласованного оператора; наличие команд в документации не даёт прав на изменение Docker daemon.

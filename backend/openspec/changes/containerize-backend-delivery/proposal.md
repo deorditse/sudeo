@@ -14,3 +14,6 @@ Confirm target host/operator route, image registry and deployment transport, pub
 
 ## Acceptance
 Exact-head backend/frontend checks, image build and boot verification, persistent storage across replacement, working API/readiness, real approved SMTP receipt, public frontend-to-API verification, protected main-only deploy and proven rollback. No criterion is complete from a DRAFT or YAML alone.
+
+## R2 execution boundary
+The user's explicit follow-up, after the audit, instructs completion and delivery through a PR. Continue the bounded repository-local image/CI implementation under that instruction: digest-pinned Python image, frozen runtime-only dependencies, non-root execution, persistent data directory, actual image boot/replacement smoke and downloadable exact-SHA image artifact. The package remains an editorial planning record, not an assertion of human file acceptance. Target-specific production activation remains blocked on the confirmed host/ingress/secret bindings and operator preflight; do not insert a placeholder deploy job or infer merge authority. The bot remains separate and unresolved rather than being silently counted as implemented.

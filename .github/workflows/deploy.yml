@@ -78,9 +78,42 @@ jobs:
       - name: Check backend formatting
         run: uv run --no-sync ruff format --check .
 
+  verify-backend-image:
+    needs: [verify-backend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      BACKEND_IMAGE: sudeo-backend-test:${{ github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Build locked non-root backend image
+        run: >-
+          docker build --file backend/Dockerfile
+          --build-arg SOURCE_REVISION="$SOURCE_REVISION"
+          --tag "$BACKEND_IMAGE" backend
+      - name: Verify container readiness and persistent replacement
+        run: python3 backend/ci-cd/smoke.py --image "$BACKEND_IMAGE" --revision "$SOURCE_REVISION"
+      - name: Preserve the verified image without rebuilding
+        run: |
+          docker save "$BACKEND_IMAGE" | gzip > "${RUNNER_TEMP}/sudeo-backend-${SOURCE_REVISION}.tar.gz"
+          cd "$RUNNER_TEMP"
+          sha256sum "sudeo-backend-${SOURCE_REVISION}.tar.gz" > "sudeo-backend-${SOURCE_REVISION}.sha256"
+      - name: Upload exact-revision backend release candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sudeo-backend-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/sudeo-backend-${{ github.sha }}.tar.gz
+            ${{ runner.temp }}/sudeo-backend-${{ github.sha }}.sha256
+          if-no-files-found: error
+          retention-days: 7
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [verify, verify-backend]
+    needs: [verify, verify-backend, verify-backend-image]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
