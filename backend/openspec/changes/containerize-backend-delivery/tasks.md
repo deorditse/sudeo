@@ -1,0 +1,12 @@
+# Tasks — DRAFT r1
+- [x] Inspect current workflow and backend runtime documentation.
+- [x] Verify owning Issue and preserve dirty workspace; fetch without pulling.
+- [ ] Reconcile existing publication/access broker thread and deployment bindings.
+- [ ] Confirm concrete topology and approve this package through the canonical surface.
+- [ ] Write failing container/workflow contract tests before executable deployment changes.
+- [ ] Add image/build context and scoped runtime/rollback configuration.
+- [ ] Add required container CI plus target-specific protected CD stage.
+- [ ] Run backend/frontend gates and container build/boot/persistence checks.
+- [ ] Review exact source allowlist, commit, push and create a new PR; read back remote head/CI.
+- [ ] Broker authorised activation and verify runtime, public API/mail boundary and rollback.
+- [ ] Human acceptance; do not close parent automatically.

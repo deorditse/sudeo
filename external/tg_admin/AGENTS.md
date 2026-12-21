@@ -1,3 +1,0 @@
-# Client bot ownership
-
-Read README.md, openspec/config.yaml and openspec/changes/add-client-telegram-bot/. The bot owns its own specification, tests and dependency lifecycle. Current state is DRAFT: no confirmed human assignment/business scenario/apply package or deployed runtime. Do not infer approval from directory names, receipt of a token or parent website work. No Telegram sends, polling/webhook, credential intake or deployment without its exact permitted scope. Use TDD before executable code. Keep tokens, complete one-time URLs, actual updates and client contacts out of source, tests and logs. A synthetic mock test is not real recipient delivery.
