@@ -1,4 +1,13 @@
-# Readiness — 2026-12-20
+# Current readiness and historical ownership evidence
+
+## Current implementation override
+The source implementation milestone is committed at6a3a5dc on plan/client-telegram-bot, ahead of the published main e9112e8. Backend is no longer a placeholder: app/domain/infrastructure/common, typed API, SQLite/outbox and SMTP are implemented;85tests, lint/format and wheel/sdist checks passed. Frontend has53tests, passing lint/dependency audit/build. Backend Dockerfile and image CI/smoke source exist, but actual image/container/production receipts remain outstanding. This does not claim that these local changes reached main.
+
+The separate bot path is backend/external/tg_bot/, not external/tg_admin/. The latest concrete instruction supersedes the first-scenario draft with greeting-only r4: `/start` replies «Привет всем». Its independent package and real polling process pass against a synthetic loopback API, also from a clean installed wheel. Frontend and bot Dockerfiles plus hosted three-application test CI are prepared; actual image build/boot and remote publication remain unverified. The bot's own OpenSpec store remains distinct from frontend/backend. Browser GitHub login is not Git/API authentication; connector failure is not proof of denied native Git networking. No live Telegram, persistent deployment, merge or full human acceptance is claimed. Old exact6a3 publication/review receipts do not certify new bytes.
+
+The table and checks below describe the historical2026-12-20 ownership checkpoint. Its backend-placeholder and old external paths are not current runtime statements.
+
+## Historical readiness — 2026-12-20
 
 This is an evidence matrix, not a waiver of incomplete tasks or permission to launch services.
 

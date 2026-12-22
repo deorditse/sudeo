@@ -17,3 +17,6 @@ Exact-head backend/frontend checks, image build and boot verification, persisten
 
 ## R2 execution boundary
 The user's explicit follow-up, after the audit, instructs completion and delivery through a PR. Continue the bounded repository-local image/CI implementation under that instruction: digest-pinned Python image, frozen runtime-only dependencies, non-root execution, persistent data directory, actual image boot/replacement smoke and downloadable exact-SHA image artifact. The package remains an editorial planning record, not an assertion of human file acceptance. Target-specific production activation remains blocked on the confirmed host/ingress/secret bindings and operator preflight; do not insert a placeholder deploy job or infer merge authority. The bot remains separate and unresolved rather than being silently counted as implemented.
+
+## Paired greeting-only test continuation
+The latest explicit test instruction pairs this existing backend image/persistence smoke with frontend containerize-frontend-delivery and bot add-client-telegram-bot r4. Disposable GitHub-hosted CI tests separate application images and a labelled synthetic Telegram fixture. Backend data/API/SMTP behavior is unchanged; production-target and live-recipient gates remain open. No old exact-source review is attributed to the new CI changes.

@@ -1,7 +1,18 @@
 # Current execution — local frontend verified in Chromium and Firefox; full task open
 
+**Статус задачи:** на приемке
+
+This is the last verified native status; local execution has resumed, but no paired native label/board transition is claimed here. The current local continuation does not replace the live tracker.
+
+## Current cross-application source milestone
+The earlier reviewed baseline is6a3a5dc on plan/client-telegram-bot, not the historical e9112e8 published main. Current uncommitted continuation adds an independent aiogram greeting bot at backend/external/tg_bot/: `/start` replies exactly «Привет всем». Actual local polling/getMe/sendMessage/graceful shutdown passed against a labelled synthetic API, including a clean installed wheel; this is not live Telegram. Separate frontend/bot images and hosted three-application test-stack CI source now exist; actual image execution and remote publication are unverified. FastAPI backend retains app/domain/infrastructure/common, typed API and SQLite/outbox/SMTP. Fresh backend85tests/lint/format/wheel/sdist and frontend53tests/lint/dependency audit/full build pass. New source does not inherit the baseline's exact-source review.
+
+GitHub browser authentication has been verified as deorditse. It is not the Git/API publication consumer: connector status still fails before GitHub transport. Existing exact6a3 push/PR permission remains valid; no repeat generic approval is needed. The private operator has checked the pending runtime-repair decision without inventing consent. Source preparation continues independently. Actual image boot/replacement, target-specific frontend/backend/bot rollout, hosted exact-head CI and full human acceptance remain separate gates.
+
+The following relocation/copy/test records are historical evidence. In particular, old external/tg_admin ownership, backend-placeholder descriptions, older test counts and pre-cleanup publication findings do not override the current source milestone above. Never restore a removed namespace, declare a local backend missing or ask for login again from those old paragraphs.
+
 Tracking: maintained in the private project tracker; its URL is omitted from this public copy.
-**Статус задачи:** в работе
+Historical local task-status entry: в работе; not the current native read-back.
 Technical executor: sukhochev. Human assignee: dmitrii. Native state is open; this local record does not substitute for the live Issue.
 Historical pre-publication baseline: feature/31-sudeo-redesign at0950ab1. Current publication is main e9112e8 through externally merged PR1; verify/deploy50627839726 and home/CRM HTTPS were read back successfully. This is not full product acceptance. Latest ownership/readiness evidence is in ../split-frontend-backend/verification.md and release-readiness.md.
 

@@ -1,0 +1,2 @@
+# Static runtime decision
+Use a pinned Node22 builder matching existing CI and a pinned nginx runtime configured for UID10001/port8080. Copy only generated static output, preserve routing and real404, no backend credentials or source dependency tree in runtime. Docker contexts are explicit allowlists. A temporary hosted CI network runs the three application images plus synthetic Telegram fixture. No test stack is advertised as persistent deployment. Proposed decision is scoped to the user's requested container test, not a production hosting replacement.

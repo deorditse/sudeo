@@ -49,4 +49,4 @@ def test_ci_requires_real_image_smoke_before_frontend_release():
     assert "docker save" in image_job and "actions/upload-artifact@" in image_job
     assert "pull_request" not in image_job
     assert "secrets." not in image_job
-    assert "needs: [verify, verify-backend, verify-backend-image]" in workflow
+    assert "needs: [verify, verify-backend, verify-backend-image, verify-test-stack]" in workflow

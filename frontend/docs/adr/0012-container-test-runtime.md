@@ -1,0 +1,3 @@
+# ADR: separate static frontend image for the requested test stack
+Status: Proposed within containerize-frontend-delivery.
+Decision: locked Node22 build, non-root nginx static runtime on8080; ephemeral hosted CI test alongside the existing backend and minimal greeting bot. Preserve Pages and form security gates. No persistent provider, public ingress or production acceptance is selected. Alternatives: Pages-only cannot test the requested separate frontend container; running Vite preview in production unnecessarily retains the build toolchain. Rollback: stop scoped test containers. Source preparation does not change the already published Pages; future Pages releases are intentionally blocked until the new test-stack gate passes.

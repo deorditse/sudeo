@@ -1,0 +1,11 @@
+# Greeting-only r4 tasks
+- [x] Reconcile the direct greeting/test request with the historical broader registration draft.
+- [x] Prepare paired application-owned packages before executable implementation.
+- [x] Resolve supported pinned dependencies and reproducible package.
+- [x] Observe RED then GREEN for aiogram greeting dispatch.
+- [x] Verify unknown input, safe configuration and polling lifecycle.
+- [x] Verify wheel, lint, locked install and real local fixture polling.
+- [x] Add independent non-root image and CI test-stack smoke source; actual image execution remains below.
+- [x] Run frontend/backend regression gates and strict validation.
+- [ ] Publish exact reviewed revision and observe hosted image/test-stack execution.
+- [ ] Human test acceptance; live Telegram and persistent hosting remain separate gates.

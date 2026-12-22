@@ -9,3 +9,6 @@ CI graph: frontend verify + backend tests/lint + container build/smoke; release 
 Deploy transport/registry/runner/environment are intentionally unresolved until authoritative operator preflight. Do not add a self-hosted runner, SSH endpoint, guessed secret names or a no-op deploy stage merely to make CI look complete. Protected stage needs exact target, pinned identity/host verification, bounded activation and independent read-back. Preserve previous image and consistent SQLite backup; rollback image must remain schema-compatible, never restore an old DB over newly accepted requests.
 
 Before production resolve SMTP total deadline vs worker lease and dead-queue operations identified in technical review, trusted proxy boundaries and storage/retention. Real outbound smoke requires explicit authority and controlled recipient; do not fabricate a receipt from local sink tests.
+
+## Paired greeting-only test continuation
+The latest explicit test instruction pairs this existing backend image/persistence smoke with frontend containerize-frontend-delivery and bot add-client-telegram-bot r4. Disposable GitHub-hosted CI tests separate application images and a labelled synthetic Telegram fixture. Backend data/API/SMTP behavior is unchanged; production-target and live-recipient gates remain open. No old exact-source review is attributed to the new CI changes.
