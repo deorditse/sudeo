@@ -232,24 +232,21 @@ def main():
         docker("stop", "--time", "15", bot)
         if docker("inspect", "--format", "{{.State.ExitCode}}", bot) != "0":
             raise RuntimeError("Bot did not shut down cleanly")
-        print(
-            json.dumps(
-                {
-                    "revision": args.revision,
-                    "images": image_ids,
-                    "three_application_containers_healthy": True,
-                    "frontend_routes_and_404": True,
-                    "synthetic_telegram_greeting": True,
-                    "bot_graceful_shutdown": True,
-                    "real_telegram_delivery": False,
-                    "persistent_hosting": False,
-                }
-            )
-        )
+        receipt = {
+            "revision": args.revision,
+            "images": image_ids,
+            "three_application_containers_healthy": True,
+            "frontend_routes_and_404": True,
+            "synthetic_telegram_greeting": True,
+            "bot_graceful_shutdown": True,
+            "real_telegram_delivery": False,
+            "persistent_hosting": False,
+        }
     finally:
         cleanup(
             containers, volume if volume_created else None, network if network_created else None
         )
+    print(json.dumps(receipt))
 
 
 if __name__ == "__main__":

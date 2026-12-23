@@ -6,3 +6,4 @@
 - [x] Run frontend quality gates and strict validation.
 - [ ] Observe actual hosted build/boot and exact remote revision.
 - [ ] Human acceptance before archive.
+- [x] Reproduce premature receipt RED, fix receipt-after-cleanup, and verify partial-create/timeout/success branches.

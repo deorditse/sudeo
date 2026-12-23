@@ -11,3 +11,6 @@ No new hosting provider, public ingress, live bot/SMTP, merge or production acce
 
 ## Rollback
 Remove only this run's test containers; previous deployed Pages/site is unchanged by source preparation.
+
+## Bounded completion fix
+The continuing instruction to finish the existing test delivery covers correcting its success receipt ordering: emit overall acceptance only after cleanup succeeds. Add fault-injection for partial network/volume creates, cleanup timeouts and the normal success path. This does not substitute temporary smoke for the still-required persistent test deployment or select a hosting target.

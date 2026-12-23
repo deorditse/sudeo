@@ -15,3 +15,8 @@ CI SHALL test separate frontend, backend and greeting-bot containers before the 
 - **WHEN** hosted CI runs on an authorised revision
 - **THEN** images are revision-labelled and health and synthetic greeting are verified
 - **AND** resources are scoped to that run and cleaned up without production secrets
+
+#### Scenario: Cleanup failure prevents acceptance
+- **WHEN** application checks pass but any required scoped cleanup fails
+- **THEN** CI exits unsuccessfully and emits no overall successful acceptance receipt
+- **AND** all remaining scoped resources still receive cleanup attempts

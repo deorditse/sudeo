@@ -1,2 +1,4 @@
 # Static runtime decision
 Use a pinned Node22 builder matching existing CI and a pinned nginx runtime configured for UID10001/port8080. Copy only generated static output, preserve routing and real404, no backend credentials or source dependency tree in runtime. Docker contexts are explicit allowlists. A temporary hosted CI network runs the three application images plus synthetic Telegram fixture. No test stack is advertised as persistent deployment. Proposed decision is scoped to the user's requested container test, not a production hosting replacement.
+
+Overall acceptance receipt is emitted after successful cleanup, never before finally. Stubbed transport fault-injection exercises control flow without Docker daemon access. A failed cleanup suppresses success output while still attempting remaining removals. Persistent hosting and token admission remain independent gates; neither is implemented by this correction.
