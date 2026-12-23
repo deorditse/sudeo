@@ -1,0 +1,14 @@
+# Tasks — source implementation r2; production pending
+- [x] Inspect current workflow and backend runtime documentation.
+- [x] Verify owning Issue and preserve dirty workspace; fetch without pulling.
+- [x] Reconcile existing publication/access broker thread; credential capability is still unavailable.
+- [x] Write failing container/workflow contract tests before executable deployment changes.
+- [x] Add non-root locked image/build context and disposable persistence smoke.
+- [x] Add required image CI and exact-revision downloadable release artifact without production secrets.
+- [ ] Confirm production topology, operator route and protected runtime/secret bindings.
+- [ ] Add the actual target-specific protected CD stage after confirmed preflight; no placeholder job.
+- [x] Run reference-layout backend/frontend gates and clean installed-wheel persistence/SMTP proof.
+- [ ] Execute actual image build/boot/container replacement checks through the authorised operator route.
+- [ ] Review exact source allowlist, commit, push and create a new PR; read back remote head/CI.
+- [ ] Broker authorised activation and verify runtime, public API/mail boundary and rollback.
+- [ ] Human acceptance; do not close parent automatically.

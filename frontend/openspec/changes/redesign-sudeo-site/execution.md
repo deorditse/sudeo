@@ -1,11 +1,25 @@
 # Current execution — local frontend verified in Chromium and Firefox; full task open
 
-Tracking: maintained in the private project tracker; its URL is omitted from this public copy.
-**Статус задачи:** в работе
-Technical executor: sukhochev. Human assignee: dmitrii. Native state is open; this local record does not substitute for the live Issue.
-Branch feature/31-sudeo-redesign; baseline HEAD0950ab122ab117b75491dae2162defdfc739fee4; source_commit=null. No commit/push/PR/merge/deployment/archive/acceptance claimed.
+**Статус задачи:** на приемке
 
-Current checkout layout (r2): the single Git root is `develop/`, whose visible entries are README.md, frontend/ and backend/. Application source/assets/design/scripts/manifests, detailed README, AGENTS/rules/LICENSE, OpenSpec and source ADRs (`docs/adr/`) all live under `frontend/`; run npm/OpenSpec commands there. Hidden Git/CI metadata stays at the repository root. The build regenerates `frontend/docs/` while preserving `frontend/docs/adr/`. `backend/` contains only `.gitkeep`. The separately approved `split-frontend-backend` change records relocation evidence; historical application-relative paths below retain their original meaning with `frontend/` as their new base. Relocation does not complete or accept the parent redesign.
+This is the last verified native status; local execution has resumed, but no paired native label/board transition is claimed here. The current local continuation does not replace the live tracker.
+
+## Current cross-application source milestone
+The earlier reviewed baseline is6a3a5dc on plan/client-telegram-bot, not the historical e9112e8 published main. Current uncommitted continuation adds an independent aiogram greeting bot at backend/external/tg_bot/: `/start` replies exactly «Привет всем». Actual local polling/getMe/sendMessage/graceful shutdown passed against a labelled synthetic API, including a clean installed wheel; this is not live Telegram. Separate frontend/bot images and hosted three-application test-stack CI source now exist; actual image execution and remote publication are unverified. FastAPI backend retains app/domain/infrastructure/common, typed API and SQLite/outbox/SMTP. Fresh backend85tests/lint/format/wheel/sdist and frontend53tests/lint/dependency audit/full build pass. New source does not inherit the baseline's exact-source review.
+
+GitHub browser authentication has been verified as deorditse. It is not the Git/API publication consumer: connector status still fails before GitHub transport. Existing exact6a3 push/PR permission remains valid; no repeat generic approval is needed. The private operator has checked the pending runtime-repair decision without inventing consent. Source preparation continues independently. Actual image boot/replacement, target-specific frontend/backend/bot rollout, hosted exact-head CI and full human acceptance remain separate gates.
+
+The following relocation/copy/test records are historical evidence. In particular, old external/tg_admin ownership, backend-placeholder descriptions, older test counts and pre-cleanup publication findings do not override the current source milestone above. Never restore a removed namespace, declare a local backend missing or ask for login again from those old paragraphs.
+
+Tracking: maintained in the private project tracker; its URL is omitted from this public copy.
+Historical local task-status entry: в работе; not the current native read-back.
+Technical executor: sukhochev. Human assignee: dmitrii. Native state is open; this local record does not substitute for the live Issue.
+Historical pre-publication baseline: feature/31-sudeo-redesign at0950ab1. Current publication is main e9112e8 through externally merged PR1; verify/deploy50627839726 and home/CRM HTTPS were read back successfully. This is not full product acceptance. Latest ownership/readiness evidence is in ../split-frontend-backend/verification.md and release-readiness.md.
+
+## Latest local contact-channel correction
+The user's confirmed primary channel is the enquiry form; info@sudeo.ru is the confirmed email recipient and @sudeo_bot an additional public contact. The local candidate restores the real shared form instead of the mailto-only return branch and keeps unconfigured delivery fail-closed. Telegram is present in contact blocks/footer; visitor guidance matches. Observed RED→GREEN,51/51 tests/audit/lint/full build, frontend strict8/8 and24 compiled Chromium route/viewport/font states PASS. This is a new local candidate, not a claim that main/production changed or that email was delivered. Backend transport/sender, own GitHub publication route and remaining full-scope acceptance criteria remain separate. See contact-channels.md; previous tool-timeout block is no longer current.
+
+Current checkout layout (r3): one Git root at `develop/`, visible README.md, frontend/, backend/ and external/. Frontend code, rules and source ADRs remain under frontend/; frontend commands run there. Each root owns its openspec/: frontend, backend, external collection and external/tg_admin application. Backend has planning files but no runtime; the bot remains a DRAFT. Hidden Git/CI metadata stays at the repository root, and frontend build still preserves docs/adr/. Historical application-relative paths below retain frontend/ as their base. Relocation does not complete or accept the parent redesign.
 
 ## Accepted decisions — do not reopen
 - Exact r2 approved: native comment1584/asset296, ZIP SHA256b5f4b0b4d76c2a984c6de7200a38b97134fe25cf1cf0b56186900d54c227c6e3.

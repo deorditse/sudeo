@@ -1,0 +1,2 @@
+# Development still requires explicit origins, DB and SMTP host/sender.
+SUDEO_ENV = "development"

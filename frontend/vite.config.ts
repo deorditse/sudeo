@@ -29,8 +29,17 @@ const prerenderedPreview: Plugin = {
     },
 };
 
+const developmentApi = new URL(process.env.SUDEO_DEV_API_TARGET || "http://127.0.0.1:8000");
+if (developmentApi.protocol !== "http:" || !["127.0.0.1", "localhost", "[::1]"].includes(developmentApi.hostname)
+    || developmentApi.username || developmentApi.password || developmentApi.search || developmentApi.hash || developmentApi.pathname !== "/") {
+    throw new Error("SUDEO_DEV_API_TARGET must be a credential-free loopback HTTP origin");
+}
+
 export default defineConfig({
     plugins: [react(), prerenderedPreview],
+    server: {
+        proxy: { "/api/enquiries": { target: developmentApi.origin, changeOrigin: false, xfwd: false, followRedirects: false } },
+    },
     resolve: {
         alias: [
             { find: "@app", replacement: path.resolve(__dirname, "src/app") },

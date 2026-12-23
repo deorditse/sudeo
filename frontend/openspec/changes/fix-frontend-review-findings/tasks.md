@@ -14,5 +14,5 @@
 
 ## 4. External delivery
 - [ ] Publish the prepared technical review to the existing PR and read it back under the permitted identity; do not fake a comment URL.
-- [ ] Push exact corrected head normally and verify current-head CI when provider access works.
-- [ ] Deliver for human review; no automatic main merge/deploy, archive or parent closure.
+- [x] Verify external push of corrected7b55e7e and successful exact-head CI50627057689; publication was not performed by this agent.
+- [x] Deliver for human review and read back external PR1 merge/main e9112e8; no automatic agent-side main merge, archive or parent closure.

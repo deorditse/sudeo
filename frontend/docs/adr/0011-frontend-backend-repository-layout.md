@@ -3,6 +3,8 @@
 - **Status:** Accepted for local implementation by the user's explicit apply approval in the current conversation; result acceptance remains separate.
 - **OpenSpec change:** `split-frontend-backend`
 
+**Ownership update:** ADR0013 supersedes only the r2 minimal-root/shared-frontend-OpenSpec placement below. Current frontend/backend/external roots own separate stores; the bot owns external/tg_admin/openspec. Original relocation evidence and runtime boundaries remain historical and are not rewritten as full-task acceptance.
+
 ## Context
 
 The owner requested moving the existing application into `frontend/` and adding a sibling `backend/`. The checkout contains extensive staged, unstaged and untracked work which must not be discarded or restaged implicitly.

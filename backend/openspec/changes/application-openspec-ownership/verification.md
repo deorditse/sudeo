@@ -1,0 +1,3 @@
+# Verification
+
+Ownership layout only; application runtime, deployment and human acceptance are not delivered by this package. CLI2.4.1 resolves backend itself and strict validation passes1/1; Git resolves the common develop root with no nested .git. Config/instructions/paired links exist. Frontend paired package split-frontend-backend r3 passed50 tests, audit, lint/full build and preserved13 ADRs. Subsequent user input confirms the email recipient info@sudeo.ru; that does not supply a provider/SMTP/API, sender credential or runtime. Backend remains without executable service, dependency lock, approved data/API/target contract or live delivery; not deploy-ready. No runtime, credential or production operation performed; no archive or human acceptance claimed.

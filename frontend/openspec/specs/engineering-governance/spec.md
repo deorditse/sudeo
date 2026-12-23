@@ -45,11 +45,14 @@ Contributors MUST preserve unrelated working-tree changes, MUST NOT claim unveri
 - **THEN** the affected task remains open or explicitly blocked and the contributor reports the exact prerequisite instead of fabricating success
 
 ### Requirement: Shared page composition and spacing contract
-Every route page SHALL use the common page shell and canonical shared container, padding, grid, stack, section, typography, action, and image primitives for structural composition. Reusable product sections SHALL live in the widgets layer, while product-agnostic layout and spacing primitives SHALL remain in shared. Route and page-section implementations MUST NOT recreate raw layout containers, page gutters, section rhythm, or grid gaps through independent page-owned styling when an approved shared primitive exists.
+Every route page SHALL follow the complete shared composition and spacing contract reproduced below; that contract applies to every scenario in this requirement.
 
 #### Scenario: Contributor composes a route page
 - **WHEN** a route page or page-owned section introduces structural layout, spacing, responsive columns, or a semantic wrapper
 - **THEN** it composes the structure through the approved shared primitives and polymorphic semantic output rather than raw layout elements with independently styled spacing
+
+**Shared normative contract applying to every scenario in this requirement:**
+> Every route page SHALL use the common page shell and canonical shared container, padding, grid, stack, section, typography, action, and image primitives for structural composition. Reusable product sections SHALL live in the widgets layer, while product-agnostic layout and spacing primitives SHALL remain in shared. Route and page-section implementations MUST NOT recreate raw layout containers, page gutters, section rhythm, or grid gaps through independent page-owned styling when an approved shared primitive exists.
 
 #### Scenario: Contributor creates a reusable product section
 - **WHEN** a complete product section is reused across routes or represents a substantial standalone page block
@@ -60,11 +63,14 @@ Every route page SHALL use the common page shell and canonical shared container,
 - **THEN** it rejects missing page/container shells, forbidden raw layout containers, and page-owned structural spacing outside documented component-internal exceptions
 
 ### Requirement: UI-kit ownership and route-page composition
-Generic reusable presentation SHALL be owned by focused shared primitives, and substantial reusable product composition SHALL be owned by widgets. Route pages SHALL compose these public APIs and MUST NOT recreate cross-route typography systems, card surfaces, badges, eyebrows, action-link treatments, prose styling, FAQs, service catalogs, route heroes, or process sections in page-owned code when the pattern is reusable. Genuinely route-specific branded visuals and semantic content structures MAY remain page-owned.
+Generic presentation and route composition SHALL follow the complete UI ownership contract reproduced below; that contract applies to every scenario in this requirement.
 
 #### Scenario: A presentation pattern repeats across routes
 - **WHEN** the same visual behavior or styling contract is used by more than one route without product-specific composition
 - **THEN** it is implemented as a focused shared primitive or variant with a public API and colocated styles
+
+**Shared normative contract applying to every scenario in this requirement:**
+> Generic reusable presentation SHALL be owned by focused shared primitives, and substantial reusable product composition SHALL be owned by widgets. Route pages SHALL compose these public APIs and MUST NOT recreate cross-route typography systems, card surfaces, badges, eyebrows, action-link treatments, prose styling, FAQs, service catalogs, route heroes, or process sections in page-owned code when the pattern is reusable. Genuinely route-specific branded visuals and semantic content structures MAY remain page-owned.
 
 #### Scenario: A product section repeats across routes
 - **WHEN** a complete service catalog, FAQ, process-stage, or route-hero composition is reused or represents a substantial standalone block

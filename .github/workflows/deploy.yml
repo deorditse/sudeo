@@ -50,9 +50,136 @@ jobs:
         with:
           path: frontend/docs
 
+  verify-backend:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        python: ['3.13', '3.14']
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install project tooling
+        run: python -m pip install uv==0.12.18
+      - name: Install locked backend dependencies
+        run: uv sync --frozen --python ${{ matrix.python }}
+      - name: Test backend behavior and architecture
+        run: uv run --no-sync pytest
+      - name: Lint backend
+        run: uv run --no-sync ruff check .
+      - name: Check backend formatting
+        run: uv run --no-sync ruff format --check .
+
+  verify-backend-image:
+    needs: [verify-backend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      BACKEND_IMAGE: sudeo-backend-test:${{ github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Build locked non-root backend image
+        run: >-
+          docker build --file backend/Dockerfile
+          --build-arg SOURCE_REVISION="$SOURCE_REVISION"
+          --tag "$BACKEND_IMAGE" backend
+      - name: Verify container readiness and persistent replacement
+        run: python3 backend/ci-cd/smoke.py --image "$BACKEND_IMAGE" --revision "$SOURCE_REVISION"
+      - name: Preserve the verified image without rebuilding
+        run: |
+          docker save "$BACKEND_IMAGE" | gzip > "${RUNNER_TEMP}/sudeo-backend-${SOURCE_REVISION}.tar.gz"
+          cd "$RUNNER_TEMP"
+          sha256sum "sudeo-backend-${SOURCE_REVISION}.tar.gz" > "sudeo-backend-${SOURCE_REVISION}.sha256"
+      - name: Upload exact-revision backend release candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sudeo-backend-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/sudeo-backend-${{ github.sha }}.tar.gz
+            ${{ runner.temp }}/sudeo-backend-${{ github.sha }}.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  verify-bot:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: backend/external/tg_bot
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install bot tooling and frozen dependencies
+        run: |
+          python -m pip install uv==0.12.18
+          uv sync --frozen --python 3.13
+      - name: Test greeting, privacy and real polling against synthetic API
+        run: uv run --no-sync pytest -q
+      - name: Lint and package bot
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv build
+
+  verify-test-stack:
+    needs: [verify, verify-backend-image, verify-bot]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build three separate exact-revision application images
+        run: |
+          docker build --file frontend/Dockerfile --build-arg SOURCE_REVISION="$SOURCE_REVISION" --tag "sudeo-frontend-test:$SOURCE_REVISION" frontend
+          docker build --file backend/Dockerfile --build-arg SOURCE_REVISION="$SOURCE_REVISION" --tag "sudeo-backend-test:$SOURCE_REVISION" backend
+          docker build --file backend/external/tg_bot/Dockerfile --build-arg SOURCE_REVISION="$SOURCE_REVISION" --tag "sudeo-bot-test:$SOURCE_REVISION" backend/external/tg_bot
+      - name: Verify backend image persistence before test rollout
+        run: python3 backend/ci-cd/smoke.py --image "sudeo-backend-test:$SOURCE_REVISION" --revision "$SOURCE_REVISION"
+      - name: Boot disposable test stack with synthetic Telegram only
+        run: |
+          set -o pipefail
+          python3 ci-cd/test_stack.py --revision "$SOURCE_REVISION" | tee "$RUNNER_TEMP/sudeo-stack-$SOURCE_REVISION.receipt.json"
+      - name: Preserve tested images without rebuild
+        run: |
+          set -o pipefail
+          for app in frontend backend bot; do
+            docker save "sudeo-$app-test:$SOURCE_REVISION" | gzip > "$RUNNER_TEMP/sudeo-$app-$SOURCE_REVISION.tar.gz"
+          done
+          cd "$RUNNER_TEMP"
+          sha256sum "sudeo-frontend-$SOURCE_REVISION.tar.gz" "sudeo-backend-$SOURCE_REVISION.tar.gz" "sudeo-bot-$SOURCE_REVISION.tar.gz" > "sudeo-stack-$SOURCE_REVISION.sha256"
+      - name: Upload exact tested stack for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sudeo-test-stack-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/sudeo-frontend-${{ github.sha }}.tar.gz
+            ${{ runner.temp }}/sudeo-backend-${{ github.sha }}.tar.gz
+            ${{ runner.temp }}/sudeo-bot-${{ github.sha }}.tar.gz
+            ${{ runner.temp }}/sudeo-stack-${{ github.sha }}.sha256
+            ${{ runner.temp }}/sudeo-stack-${{ github.sha }}.receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: verify
+    needs: [verify, verify-backend, verify-backend-image, verify-test-stack]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

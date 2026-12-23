@@ -1,0 +1,13 @@
+# Frontend container test verification
+
+## Executed
+Observed RED for missing frontend image and CI gate, then GREEN source contracts for pinned Node22 builder/nginx static runtime, UID10001/port8080, health path and true404 routing. Docker contexts are allowlisted. Fresh frontend53tests, lint, dependency audit and complete20-route build pass. Source tests are in the paired bot test suite; all12 pass including hosted-context rejection and cleanup regressions. Backend85tests/lint/build pass independently. No UI source or form HTTPS/privacy gate was relaxed.
+
+Independent source review identified fail-fast cleanup and stale current bot status; reproduced cleanup failures RED, fixed GREEN and corrected current summaries while retaining historical evidence. CI now retains tested image IDs in a receipt with archives/checksums. ADR clarifies future Pages releases wait for the test stack.
+
+## Unverified
+First hosted PR run51353939996 passed frontend/backend/bot checks, built images and passed backend persistent replacement, then failed at docker port for the Telegram fixture. The harness requested host ports on an internal network; upstream Moby daemon/network.go/buildPortsRelatedCreateEndpointOptions explicitly returns without port mapping for internal networks. Regression rejects all publication/port-discovery commands and verifies private-bridge probes while keeping every container isolated. RED was observed, then GREEN. Nonsecret failure diagnostics preserve the original error even when inspection times out. Public, loopback, link-local, unspecified and malformed addresses are rejected before HTTP (separate RED/GREEN). These are transport-stubbed checks, not a successful hosted rerun.
+
+Continuation observed RED: a failed cleanup still printed the overall success JSON. Minimal correction defers that receipt until finally completes. Focused regression then GREEN, and the full bot/control-flow suite passes17/17 with Ruff lint/format. Additional transport-stubbed branches verify partial network/volume creates, timeout cleanup and exact image-ID retention on success. These are unit control-flow checks, not actual Docker execution. Actual persistent test deployment is still required and is not replaced by the disposable smoke.
+
+Publication and actual image builds are verified for PR2 head6ffbb81. The first hosted stack execution failed, so nginx routes, full-stack greeting/health/shutdown and final archives still require a green rerun on the corrected revision. Source contracts alone do not prove runtime acceptance. Persistent deployment/HTTPS read-back and human acceptance remain unverified; Pages has not been updated by this PR. Keep this operational change active, not archived.

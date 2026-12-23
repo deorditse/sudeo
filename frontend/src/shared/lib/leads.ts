@@ -10,19 +10,37 @@ export interface LeadPayload {
 
 export interface LeadReceipt { id: string; }
 
+interface LeadEnvironment {
+    DEV?: boolean;
+    VITE_LEAD_ENDPOINT?: string;
+    VITE_LEAD_ENABLED?: string;
+    VITE_PRIVACY_APPROVED?: string;
+}
+
+export const getLeadConfiguration = (env: LeadEnvironment) => {
+    const endpoint = env.VITE_LEAD_ENDPOINT?.trim() || (env.DEV ? "/api/enquiries" : "");
+    const localDevelopment = env.DEV === true && endpoint === "/api/enquiries";
+    const approved = env.VITE_LEAD_ENABLED === "true" && env.VITE_PRIVACY_APPROVED === "true";
+    return { endpoint, enabled: Boolean(endpoint && env.VITE_LEAD_ENABLED !== "false" && (localDevelopment || approved)), localDevelopment };
+};
+
 export const deliverEnquiry = async (
     endpoint: string,
     payload: LeadPayload,
     idempotencyKey: string,
     transport: typeof fetch = fetch,
     ownerSignal?: AbortSignal,
+    context?: { origin: string; development: boolean },
 ): Promise<LeadReceipt> => {
     ownerSignal?.throwIfAborted();
-    const url = new URL(endpoint);
-    if (url.protocol !== "https:" || url.username || url.password || url.hash) {
+    const url = new URL(endpoint, context?.origin);
+    const sameOriginLoopback = context?.development === true && url.protocol === "http:"
+        && url.origin === new URL(context.origin).origin
+        && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    if ((url.protocol !== "https:" && !sameOriginLoopback) || url.username || url.password || url.hash) {
         throw new Error("Lead endpoint must be credential-free HTTPS");
     }
-    const response = await transport(endpoint, {
+    const response = await transport(url.href, {
         method: "POST",
         redirect: "error",
         credentials: "omit",

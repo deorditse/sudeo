@@ -1,0 +1,4 @@
+# Public defaults only. Runtime secrets are never stored here.
+SUDEO_SMTP_PORT = "587"
+SUDEO_SMTP_MODE = "starttls"
+SUDEO_ALLOW_INSECURE_LOOPBACK = "false"
