@@ -20,3 +20,9 @@ CI SHALL test separate frontend, backend and greeting-bot containers before the 
 - **WHEN** application checks pass but any required scoped cleanup fails
 - **THEN** CI exits unsuccessfully and emits no overall successful acceptance receipt
 - **AND** all remaining scoped resources still receive cleanup attempts
+
+#### Scenario: Internal test network without published ports
+- **WHEN** hosted Linux CI probes the isolated stack
+- **THEN** it uses container IPv4 addresses from that exact per-run bridge, restricted to RFC1918 ranges
+- **AND** all containers remain on the internal network with no published host ports or added egress network
+- **AND** missing or invalid addresses fail before HTTP and scoped cleanup still runs

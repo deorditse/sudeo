@@ -1,6 +1,7 @@
 """Disposable hosted-CI stack. Synthetic Telegram only; not persistent hosting."""
 
 import argparse
+import ipaddress
 import json
 import os
 import re
@@ -103,10 +104,58 @@ def main():
         return name
 
     def origin(name, port):
-        address = docker("port", name, f"{port}/tcp")
-        if not re.fullmatch(r"127\.0\.0\.1:[0-9]+", address):
-            raise RuntimeError("Test port is not loopback-only")
-        return "http://" + address
+        try:
+            address = docker(
+                "inspect",
+                "--format",
+                f'{{{{with index .NetworkSettings.Networks "{network}"}}}}{{{{.IPAddress}}}}{{{{end}}}}',
+                name,
+            )
+        except subprocess.CalledProcessError as error:
+
+            def diagnostic_state(*args):
+                try:
+                    return json.loads(docker(*args))
+                except (OSError, ValueError, subprocess.SubprocessError) as failure:
+                    return {"unavailable": type(failure).__name__}
+
+            container_state = diagnostic_state(
+                "inspect",
+                "--format",
+                '{"status":{{json .State.Status}},"exit":{{.State.ExitCode}},'
+                '"ports":{{json .NetworkSettings.Ports}},'
+                '"bindings":{{json .HostConfig.PortBindings}}}',
+                name,
+            )
+            network_state = diagnostic_state(
+                "network",
+                "inspect",
+                "--format",
+                '{"internal":{{.Internal}},"driver":{{json .Driver}},"options":{{json .Options}}}',
+                network,
+            )
+            print(
+                json.dumps(
+                    {
+                        "diagnostic": "address-discovery-failed",
+                        "container_state": container_state,
+                        "network_state": network_state,
+                        "error": (error.stderr or "")[:1000],
+                    }
+                ),
+                flush=True,
+            )
+            raise
+        try:
+            address = ipaddress.IPv4Address(address)
+        except ipaddress.AddressValueError:
+            raise RuntimeError("Invalid test container address") from None
+        if not any(
+            address in ipaddress.IPv4Network(subnet)
+            for subnet in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+        ):
+            raise RuntimeError("Non-private test container address")
+        return f"http://{address}:{port}"
 
     def get(url):
         with opener.open(url, timeout=2) as response:
@@ -162,19 +211,15 @@ def main():
             "/opt/app/.venv/bin/python",
             "--mount",
             f"type=bind,source={ROOT / 'backend/external/tg_bot/tests/telegram_fixture.py'},target=/fixture.py,readonly",
-            "--publish",
-            "127.0.0.1::8081",
             images["bot"],
             "/fixture.py",
         )
         fixture_origin = origin(fixture, 8081)
         wait_get(fixture_origin + "/__test/state")
-        frontend = start("frontend", images["frontend"], "--publish", "127.0.0.1::8080")
+        frontend = start("frontend", images["frontend"])
         backend = start(
             "backend",
             images["backend"],
-            "--publish",
-            "127.0.0.1::8000",
             "--mount",
             f"type=volume,source={volume},target=/var/lib/sudeo",
             "--env",

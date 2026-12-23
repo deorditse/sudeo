@@ -7,3 +7,4 @@
 - [ ] Observe actual hosted build/boot and exact remote revision.
 - [ ] Human acceptance before archive.
 - [x] Reproduce premature receipt RED, fix receipt-after-cleanup, and verify partial-create/timeout/success branches.
+- [x] Reproduce unsupported internal host-port mapping RED and correct probes without relaxing isolation; add safe failure diagnostics and invalid-address tests.
