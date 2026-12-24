@@ -32,6 +32,12 @@
 - [ ] Deliver verified result for independent human acceptance; keep Issue open.
 - [ ] Obtain separate acceptance and archive/merge/deployment decisions where applicable; close only accepted scope.
 
+## 4. Owner-directed post-audit completion
+- [x] Reproduce and fix missing privacy-safe Telegram contact clicks with observed RED→GREEN; retain unrelated-link rejection and no destination/PII payloads.
+- [ ] Reconcile the brokered existing-host ingress/deployer and protected SMTP readiness before selecting the exact activation batch; no guessed provider or sender.
+- [ ] Publish the reviewed frontend corrections and verify public bytes and primary form behavior separately from local checks.
+- [ ] Complete the existing real-mail receipt, factual-content, processing/analytics, restore/handover and browser/performance criteria above; do not close a combined criterion from a partial UI result.
+
 ## Current receipts and limits
 Latest ownership-only r3 correction: frontend/backend/external/bot own independent stores. Frontend full-library strict is now8/8 PASS; the4 previous paragraph-length warnings were repaired while preserving their exact normative text and every requirement/scenario heading. Backend/external/bot strict each1/1 PASS. Fresh50 tests/audit/lint/full build passed;13 ADRs preserved. These documentation checks do not close any of this redesign's10 genuinely unfinished product/acceptance criteria.
 Current proof is summarized in execution.md, verification.md and archive-readiness.md. Latest candidate /assets/index-CYPUEp4l.js has50tests and1040 engine/viewport/text states (520Chromium/520Firefox). Source/public and all built runtime bytes were rechecked against that browser evidence in archive-push-audit/current-browser-binding.json. Fresh50tests/lint/build, synthetic configured-form fixture and six Lighthouse13.5 reports pass; every report's conventional four categories is100 and the unchanged budgets pass. The first six Lighthouse attempts hit a stopped older preview; invalid reports and the successful complete corrected batch are both retained. Older40/44/46/48-test checkpoints below are historical milestones, not current result counts.

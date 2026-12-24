@@ -1,0 +1,5 @@
+# Design
+
+Shared UI currently has two navigation entrypoints: AppLink and link-mode AppButton. Use a small shared resolver for external HTTP(S)/protocol-relative props so both cannot drift. A native target=_blank asks the browser for a separate context (tab or window follows browser settings); do not introduce scripted popups. Add noopener/noreferrer and preserve unrelated rel tokens; external callers cannot override the policy with _self/opener. Internal relative paths and fragments retain router behavior, native refs and existing attributes. Email/telephone links retain their platform handlers.
+
+The main discussion action must remain a same-tab route/anchor to the actual primary form. Service context must survive navigation and remain editable. Email/Telegram stay supplementary. Published submission is currently disabled by the missing enabled API configuration; that is honest fail-closed degradation, not full production delivery. This correction must not convert it to false success or a mailto-only replacement. Server routing, SMTP and legal/privacy activation remain separate delivery criteria in the existing owning changes.

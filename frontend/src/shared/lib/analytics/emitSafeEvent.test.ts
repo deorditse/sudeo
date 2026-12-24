@@ -42,3 +42,15 @@ test("enquiry activations emit one safe click event without contact or arbitrary
         assert.doesNotMatch(JSON.stringify(captured), /fixture|example|contact=|100000/);
     });
 });
+
+test("the published Telegram contact emits a safe click without destination data", () => withEvents((captured) => {
+    analytics.trackContactClick("https://t.me/sudeo_bot?start=private-fixture#private-fixture", "/contacts?contact=private-fixture");
+    for (const href of [
+        "https://t.me/another_bot",
+        "https://t.me/sudeo_bot_extra",
+        "https://t.me.example.invalid/sudeo_bot",
+        "https://example.invalid/sudeo_bot",
+    ]) analytics.trackContactClick(href, "/contacts");
+    assert.deepEqual(captured, [{ name: "contact_click", page: "/contacts" }]);
+    assert.doesNotMatch(JSON.stringify(captured), /private-fixture|sudeo_bot|https|start=/);
+}));

@@ -8,3 +8,6 @@
 - [ ] Human acceptance before archive.
 - [x] Reproduce premature receipt RED, fix receipt-after-cleanup, and verify partial-create/timeout/success branches.
 - [x] Reproduce unsupported internal host-port mapping RED and correct probes without relaxing isolation; add safe failure diagnostics and invalid-address tests.
+- [x] Observe missing public lead-build configuration RED; add only endpoint/enable/privacy inputs with disabled defaults and PR/main separation.
+- [x] Verify configured and unconfigured production exports in an isolated artifact directory; no real delivery or synthetic endpoint in the publish candidate.
+- [ ] Review the final complete source/config manifest and observe actual hosted checks before claiming configured image execution/publication.
