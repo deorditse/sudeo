@@ -2,6 +2,12 @@ FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6
 WORKDIR /opt/app
 COPY package.json package-lock.json ./
 RUN npm ci
+ARG VITE_LEAD_ENDPOINT=""
+ARG VITE_LEAD_ENABLED=false
+ARG VITE_PRIVACY_APPROVED=false
+ENV VITE_LEAD_ENDPOINT=$VITE_LEAD_ENDPOINT \
+    VITE_LEAD_ENABLED=$VITE_LEAD_ENABLED \
+    VITE_PRIVACY_APPROVED=$VITE_PRIVACY_APPROVED
 COPY tsconfig*.json vite.config.ts index.html ./
 COPY src/ ./src/
 COPY public/ ./public/

@@ -9,6 +9,11 @@ Build the existing locked prerendered frontend into a non-root static image. Pai
 ## Non-goals
 No new hosting provider, public ingress, live bot/SMTP, merge or production acceptance.
 
+## Owner-directed mail completion: public build configuration
+The continuing owner instruction requires working enquiries, not permanently disabled release output. The current Dockerfile and workflow do not yet accept the existing three public Vite lead settings. Add explicit public-only build arguments with disabled defaults, and map the corresponding repository variables only into non-PR main builds. Leave tests and PR images unconfigured/disabled. Both Pages output and the exact tested frontend image must use the same selected public configuration; preserve immutable artifact/digest verification instead of rebuilding accepted images during activation.
+
+No SMTP credential enters a build argument, Vite variable, source, image or public artifact. The endpoint and enable/privacy flags are public deployment settings, not proof that legal conditions or live delivery have been approved. Defaults remain fail-closed. Verify the configuration contract and an isolated configured production build with a clearly synthetic endpoint; do not send a real request or publish the synthetic export. Actual DNS choice, protected SMTP binding and recipient-side acceptance remain separate prerequisites.
+
 ## Rollback
 Remove only this run's test containers; previous deployed Pages/site is unchanged by source preparation.
 

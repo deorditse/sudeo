@@ -40,6 +40,10 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Build and verify static site
+        env:
+          VITE_LEAD_ENDPOINT: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VITE_LEAD_ENDPOINT || '' }}
+          VITE_LEAD_ENABLED: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VITE_LEAD_ENABLED || 'false' }}
+          VITE_PRIVACY_APPROVED: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VITE_PRIVACY_APPROVED || 'false' }}
         run: npm run build
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -143,11 +147,14 @@ jobs:
       contents: read
     env:
       SOURCE_REVISION: ${{ github.sha }}
+      VITE_LEAD_ENDPOINT: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VITE_LEAD_ENDPOINT || '' }}
+      VITE_LEAD_ENABLED: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VITE_LEAD_ENABLED || 'false' }}
+      VITE_PRIVACY_APPROVED: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VITE_PRIVACY_APPROVED || 'false' }}
     steps:
       - uses: actions/checkout@v7
       - name: Build three separate exact-revision application images
         run: |
-          docker build --file frontend/Dockerfile --build-arg SOURCE_REVISION="$SOURCE_REVISION" --tag "sudeo-frontend-test:$SOURCE_REVISION" frontend
+          docker build --file frontend/Dockerfile --build-arg SOURCE_REVISION="$SOURCE_REVISION" --build-arg VITE_LEAD_ENDPOINT="$VITE_LEAD_ENDPOINT" --build-arg VITE_LEAD_ENABLED="$VITE_LEAD_ENABLED" --build-arg VITE_PRIVACY_APPROVED="$VITE_PRIVACY_APPROVED" --tag "sudeo-frontend-test:$SOURCE_REVISION" frontend
           docker build --file backend/Dockerfile --build-arg SOURCE_REVISION="$SOURCE_REVISION" --tag "sudeo-backend-test:$SOURCE_REVISION" backend
           docker build --file backend/external/tg_bot/Dockerfile --build-arg SOURCE_REVISION="$SOURCE_REVISION" --tag "sudeo-bot-test:$SOURCE_REVISION" backend/external/tg_bot
       - name: Verify backend image persistence before test rollout

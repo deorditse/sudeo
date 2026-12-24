@@ -1,6 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode, type Ref } from "react";
 import { Link } from "react-router-dom";
 import { classNames } from "@shared/lib/classNames";
+import { getExternalLinkProps } from "@shared/lib/linkNavigation";
 import styles from "./AppButton.module.scss";
 
 export type AppButtonVariant = "primary" | "secondary" | "ghost" | "text";
@@ -47,7 +48,7 @@ export const AppButton = forwardRef<HTMLButtonElement | HTMLAnchorElement, AppBu
     const content = <>{addonLeft}<span>{loading ? "Загрузка…" : children}</span>{addonRight}</>;
 
     if ("to" in props && props.to) {
-        return <Link ref={ref as Ref<HTMLAnchorElement>} className={classNames(classes, props.disabled && styles.disabled)} to={props.to} aria-label={ariaLabel} aria-disabled={props.disabled || undefined} tabIndex={props.disabled ? -1 : undefined}>{content}</Link>;
+        return <Link ref={ref as Ref<HTMLAnchorElement>} className={classNames(classes, props.disabled && styles.disabled)} to={props.to} {...getExternalLinkProps(props.to)} aria-label={ariaLabel} aria-disabled={props.disabled || undefined} tabIndex={props.disabled ? -1 : undefined}>{content}</Link>;
     }
 
     const { to: _to, ariaLabel: _ariaLabel, addonLeft: _left, addonRight: _right, fullWidth: _full, loading: _loading, variant: _variant, size: _size, ...buttonProps } = props;

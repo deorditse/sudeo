@@ -285,3 +285,24 @@ test("published example materials exclude raw fixtures and obsolete editorial ca
     assert.match(guide, /Пример решения: ИИ-агент/);
     assert.match(guide, /info@sudeo\.ru/);
 });
+
+test("every public route preserves the site when opening an external web link", async () => {
+    let externalCount = 0;
+    let internalCount = 0;
+    for (const route of publicRoutes) {
+        const { html } = await render(route.path);
+        for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/g)) {
+            if (/^(?:https?:)?\/\//i.test(href)) {
+                externalCount += 1;
+                assert.match(tag, /\btarget="_blank"/, route.path + " " + href);
+                assert.match(tag, /\brel="[^"]*\bnoopener\b[^"]*"/);
+                assert.match(tag, /\brel="[^"]*\bnoreferrer\b[^"]*"/);
+            } else {
+                internalCount += 1;
+                assert.doesNotMatch(tag, /\btarget="_blank"/, route.path + " " + href);
+            }
+        }
+    }
+    assert.ok(externalCount >= publicRoutes.length, "missing external-link coverage");
+    assert.ok(internalCount > 0, "missing internal-link coverage");
+});

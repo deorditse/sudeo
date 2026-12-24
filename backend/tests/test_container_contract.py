@@ -42,7 +42,9 @@ def test_image_smoke_rejects_unscoped_image_before_touching_docker():
 def test_ci_requires_real_image_smoke_before_frontend_release():
     workflow = (ROOT.parent / ".github/workflows/deploy.yml").read_text()
     assert "  verify-backend-image:" in workflow, "Container verification CI stage is missing"
-    image_job = workflow.split("  verify-backend-image:", 1)[1].split("\n  deploy:", 1)[0]
+    image_job = re.split(
+        r"\n {2}[A-Za-z0-9_-]+:\n", workflow.split("  verify-backend-image:", 1)[1], maxsplit=1
+    )[0]
     assert "needs: [verify-backend]" in image_job
     assert "docker build" in image_job and "backend/Dockerfile" in image_job
     assert "backend/ci-cd/smoke.py" in image_job

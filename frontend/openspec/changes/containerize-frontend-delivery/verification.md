@@ -1,5 +1,10 @@
 # Frontend container test verification
 
+## Current public enquiry build configuration
+The owner-directed completion adds public endpoint/enable/privacy build inputs to both Pages and the frontend image, gated to non-PR main with disabled defaults. A new source contract first failed on missing Docker arguments, then passed. Full frontend59 tests, lint, dependency audit and production build pass on the local candidate. Three isolated production exports pass: configured form enabled; privacy-unapproved form disabled; unconfigured form disabled. No request was sent and no synthetic endpoint entered the primary export. This does not verify a hosted build of the new configuration or actual email delivery. Final exact-source independent review and remote publication remain pending.
+
+Earlier hosted evidence below is historical: corrected PR run51360560098 and main run51459726124 subsequently passed the disposable three-service stack. Their success does not cover the new uncommitted configuration or establish persistent runtime, DNS, SMTP or human acceptance.
+
 ## Executed
 Observed RED for missing frontend image and CI gate, then GREEN source contracts for pinned Node22 builder/nginx static runtime, UID10001/port8080, health path and true404 routing. Docker contexts are allowlisted. Fresh frontend53tests, lint, dependency audit and complete20-route build pass. Source tests are in the paired bot test suite; all12 pass including hosted-context rejection and cleanup regressions. Backend85tests/lint/build pass independently. No UI source or form HTTPS/privacy gate was relaxed.
 

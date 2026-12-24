@@ -1,4 +1,7 @@
 import { getRouteDefinition, normalizePathname, routeManifest, siteUrl } from "../../config/routes.ts";
+import { contactStatus } from "../../content/contactStatus.ts";
+
+const telegramContact = new URL(contactStatus.telegramHref);
 
 export type AnalyticsEventName =
     | "service_view"
@@ -19,7 +22,8 @@ export const emitSafeEvent = (name: AnalyticsEventName, details: Record<string, 
 export const trackContactClick = (href: string, page: string) => {
     let url: URL;
     try { url = new URL(href, new URL(page, siteUrl)); } catch { return; }
-    if (url.protocol === "mailto:" || url.protocol === "tel:") {
+    if (url.protocol === "mailto:" || url.protocol === "tel:"
+        || (url.origin === telegramContact.origin && url.pathname === telegramContact.pathname)) {
         emitSafeEvent("contact_click", { page });
         return;
     }
