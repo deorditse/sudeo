@@ -1,4 +1,4 @@
-name: Verify and deploy Sudeo
+name: Verify and package Sudeo containers
 
 on:
   pull_request:
@@ -9,11 +9,9 @@ on:
 permissions:
   actions: read
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: sudeo-ci-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -45,14 +43,6 @@ jobs:
           VITE_LEAD_ENABLED: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VITE_LEAD_ENABLED || 'false' }}
           VITE_PRIVACY_APPROVED: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VITE_PRIVACY_APPROVED || 'false' }}
         run: npm run build
-      - name: Configure GitHub Pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/configure-pages@v6
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: frontend/docs
 
   verify-backend:
     runs-on: ubuntu-latest
@@ -183,15 +173,3 @@ jobs:
             ${{ runner.temp }}/sudeo-stack-${{ github.sha }}.receipt.json
           if-no-files-found: error
           retention-days: 7
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [verify, verify-backend, verify-backend-image, verify-test-stack]
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: https://sudeo.ru/
-    steps:
-      - name: Deploy GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5

@@ -49,3 +49,21 @@ def test_production_docs_are_not_exposed_implicitly(tmp_path):
     with TestClient(module.create_app(store=SqliteStore(tmp_path / "data.sqlite3"))) as client:
         assert client.get("/docs").status_code == 404
         assert client.get("/openapi.json").status_code == 404
+        assert client.get("/api/docs/").status_code == 404
+        assert client.get("/api/openapi.json").status_code == 404
+
+
+def test_explicit_stand_docs_use_project_origin_without_development(tmp_path):
+    from infrastructure.persistence.enquiries import SqliteStore
+
+    app = project().create_app(store=SqliteStore(tmp_path / "data.sqlite3"), stand_docs=True)
+    with TestClient(app) as client:
+        response = client.get("/api/docs/")
+        assert response.status_code == 200
+        assert "/api/openapi.json" in response.text
+        assert client.get("/docs/oauth2-redirect").status_code == 404
+        schema = client.get("/api/openapi.json").json()
+        assert "/api/v1/enquiries" in schema["paths"]
+        assert "/api/api/v1/enquiries" not in schema["paths"]
+        assert client.get("/docs").status_code == 404
+        assert client.get("/openapi.json").status_code == 404

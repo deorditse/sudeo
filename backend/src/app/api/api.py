@@ -17,19 +17,29 @@ from common.lifecycle import application_lifespan
 from infrastructure.persistence.enquiries import SqliteStore
 
 
-def create_app(*, store=None, origins=(), worker=None, development=False, additional_routers=()):
+def create_app(
+    *,
+    store=None,
+    origins=(),
+    worker=None,
+    development=False,
+    stand_docs=False,
+    additional_routers=(),
+):
     if store is None:
         settings = Settings.from_env()
         store = SqliteStore(settings.enquiries.database_path)
         worker = DeliverNext(store, build_mailer(settings.enquiries.smtp))
         origins, development = settings.origins, settings.development
+        stand_docs = settings.stand_docs
     app = FastAPI(
         title="SUDEO API",
         version=service_version(),
         description="Modular backend. Enquiries is the first bounded context.",
-        docs_url="/docs" if development else None,
+        docs_url="/api/docs/" if stand_docs else "/docs" if development else None,
+        swagger_ui_oauth2_redirect_url=None if stand_docs else "/docs/oauth2-redirect",
         redoc_url=None,
-        openapi_url="/openapi.json" if development else None,
+        openapi_url="/api/openapi.json" if stand_docs else "/openapi.json" if development else None,
         lifespan=application_lifespan(worker),
     )
     app.add_middleware(

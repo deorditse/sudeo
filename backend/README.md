@@ -61,7 +61,7 @@ uv run --no-sync python -m app.run
 uv run --no-sync uvicorn app.api.api:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers
 ```
 
-По умолчанию production mode требует полной конфигурации. В явно выбранном development доступны `/docs` и `/openapi.json`; в production они отключены. Dev-процесс не является production deployment. Доверенные proxy headers по умолчанию выключены; будущий ingress требует явного trusted-proxy контракта, а не доверия любому `X-Forwarded-For`.
+По умолчанию production mode требует полной конфигурации. В явно выбранном development доступны `/docs` и `/openapi.json`; в production они отключены. Для согласованного стенда явный `SUDEO_STAND_DOCS=true` включает только `/api/docs/` и `/api/openapi.json` на домене проекта, без development mode и изменения SMTP/TLS-проверок. По умолчанию флаг `false`; допустимы только буквальные `true`/`false`. Ingress сохраняет `/api` без `root_path` и повторного префикса. Dev-процесс не является production deployment. Доверенные proxy headers по умолчанию выключены; будущий ingress требует явного trusted-proxy контракта, а не доверия любому `X-Forwarded-For`.
 
 Frontend dev-server проксирует `/api/enquiries` на `http://127.0.0.1:8000`; `SUDEO_DEV_API_TARGET` допускает только loopback HTTP. Нужны оба процесса. Для production frontend отдельно задаются согласованные HTTPS endpoint и enable/privacy gates.
 

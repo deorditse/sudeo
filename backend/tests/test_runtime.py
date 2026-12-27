@@ -24,6 +24,41 @@ def environment(tmp_path, port=1025):
     }
 
 
+def test_explicit_stand_docs_runtime_flag_preserves_production_validation(tmp_path, monkeypatch):
+    env = environment(tmp_path)
+    env.update(
+        {
+            "SUDEO_ENV": "production",
+            "SUDEO_SMTP_HOST": "smtp.example.invalid",
+            "SUDEO_SMTP_MODE": "starttls",
+            "SUDEO_ALLOW_INSECURE_LOOPBACK": "false",
+            "SUDEO_ALLOWED_ORIGINS": "https://sudeo.ru",
+            "SUDEO_STAND_DOCS": "true",
+        }
+    )
+    settings = settings_type().from_mapping(env)
+    assert settings.stand_docs is True
+    assert settings.development is False
+    for key, value in env.items():
+        monkeypatch.setenv(key, value)
+    factory = importlib.import_module("app.api.api").create_app
+    with TestClient(factory()) as client:
+        assert client.get("/api/docs/").status_code == 200
+        assert client.get("/api/openapi.json").json()["info"]["title"] == "SUDEO API"
+        assert client.get("/docs").status_code == 404
+    env["SUDEO_STAND_DOCS"] = "false"
+    assert settings_type().from_mapping(env).stand_docs is False
+    env.pop("SUDEO_STAND_DOCS")
+    assert settings_type().from_mapping(env).stand_docs is False
+    env["SUDEO_STAND_DOCS"] = "yes"
+    with pytest.raises(ValueError):
+        settings_type().from_mapping(env)
+    env["SUDEO_STAND_DOCS"] = "true"
+    env["SUDEO_SMTP_MODE"] = "plain"
+    with pytest.raises(ValueError):
+        settings_type().from_mapping(env)
+
+
 def test_configuration_has_no_secret_values_in_repr_or_validation_errors(tmp_path):
     env = environment(tmp_path)
     env["SUDEO_SMTP_USER"] = "test-user"
