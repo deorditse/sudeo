@@ -39,7 +39,7 @@ def test_image_smoke_rejects_unscoped_image_before_touching_docker():
     assert "expected sudeo-backend-test:<40 lowercase hex SHA>" in result.stderr
 
 
-def test_ci_requires_real_image_smoke_before_frontend_release():
+def test_ci_requires_real_image_smoke_before_packaging_three_images():
     workflow = (ROOT.parent / ".github/workflows/deploy.yml").read_text()
     assert "  verify-backend-image:" in workflow, "Container verification CI stage is missing"
     image_job = re.split(
@@ -51,4 +51,10 @@ def test_ci_requires_real_image_smoke_before_frontend_release():
     assert "docker save" in image_job and "actions/upload-artifact@" in image_job
     assert "pull_request" not in image_job
     assert "secrets." not in image_job
-    assert "needs: [verify, verify-backend, verify-backend-image, verify-test-stack]" in workflow
+    assert "needs: [verify, verify-backend-image, verify-bot]" in workflow
+    assert "actions/deploy-pages@" not in workflow
+    assert "actions/configure-pages@" not in workflow
+    assert "actions/upload-pages-artifact@" not in workflow
+    assert "pages: write" not in workflow
+    assert "id-token: write" not in workflow
+    assert "sudeo-test-stack-${{ github.sha }}" in workflow

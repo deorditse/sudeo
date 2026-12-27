@@ -129,7 +129,7 @@ def test_frontend_image_serves_static_routes_as_non_root():
     assert "location = /healthz" in nginx
 
 
-def test_ci_gates_pages_on_three_application_stack_without_real_secrets():
+def test_ci_packages_three_application_stack_without_pages_or_real_secrets():
     workflow = (ROOT / ".github/workflows/deploy.yml").read_text()
     assert "  verify-bot:" in workflow
     assert "  verify-test-stack:" in workflow
@@ -142,4 +142,6 @@ def test_ci_gates_pages_on_three_application_stack_without_real_secrets():
     ):
         assert path in job
     assert "secrets." not in job
-    assert "needs: [verify, verify-backend, verify-backend-image, verify-test-stack]" in workflow
+    assert "needs: [verify, verify-backend-image, verify-bot]" in workflow
+    assert "actions/deploy-pages@" not in workflow
+    assert "sudeo-test-stack-${{ github.sha }}" in job
