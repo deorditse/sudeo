@@ -36,6 +36,7 @@ class EnquiriesSettings(ConfigurationData):
 
 class Settings(ConfigurationData):
     development: bool
+    stand_docs: bool = False
     origins: tuple[str, ...]
     enquiries: EnquiriesSettings
 
@@ -46,6 +47,9 @@ class Settings(ConfigurationData):
             if mode not in {"production", "development"}:
                 raise ValueError
             development = mode == "development"
+            stand_docs = env.get("SUDEO_STAND_DOCS", "false")
+            if stand_docs not in {"true", "false"}:
+                raise ValueError
             origins = tuple(
                 value.strip()
                 for value in env.get("SUDEO_ALLOWED_ORIGINS", "").split(",")
@@ -123,6 +127,7 @@ class Settings(ConfigurationData):
             )
             return cls(
                 development=development,
+                stand_docs=stand_docs == "true",
                 origins=origins,
                 enquiries=EnquiriesSettings(database_path=path, smtp=smtp),
             )
